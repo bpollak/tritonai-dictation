@@ -20,8 +20,8 @@ No manual ZIP download, GitHub login or administrator account is required. Harne
 
 | Platform | Current pilot | How it works |
 | --- | --- | --- |
-| Apple silicon, macOS 13 or newer | [0.3.14](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.3.14) | Dictate at the cursor or review text in the app. |
-| Windows x64 with WebView2 | [0.3.14](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.3.14) | Hold **F8** to dictate at the cursor or review text in the app. |
+| Apple silicon, macOS 13 or newer | [0.3.15](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.3.15) | Dictate at the cursor or review text in the app. |
+| Windows x64 with WebView2 | [0.3.15](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.3.15) | Hold **F8** to dictate at the cursor or review text in the app. |
 
 The Mac app is signed with Developer ID and notarized by Apple. The Windows build is unsigned. Live audio still needs testing on a Windows device. If device policy blocks installation, keep protections in place and contact the distributor.
 
@@ -33,6 +33,8 @@ The Mac app is signed with Developer ID and notarized by Apple. The Windows buil
 4. Click a text field, hold the shortcut shown in Dictation (Right Option on Mac or F8 on Windows by default), speak, then release. Keep the cursor in place until the text appears. If the bubble says **Review**, check the field first, then reopen Dictation from the menu bar or tray within two minutes. Dictation never submits the field.
 
 On Mac, click inside **Message** in Muse or **Ask anything** in Antigravity. Keep that chat in front until your draft appears. You decide when to send it.
+
+If Dictation says insertion is off or no safe field was available, choose **Copy text** and paste it yourself. If it couldn’t verify insertion, check the original field first to avoid a duplicate. To test an editor without recording, open **Setup & diagnostics** and choose **Test insertion**.
 
 Use an editable field with no text selected. If you change fields, move the cursor or use an unsupported editor, Dictation may keep the result for review. Check the field before choosing **Copy text**.
 
