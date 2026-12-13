@@ -1,0 +1,4 @@
+interface:
+  display_name: "TritonAI Dictation"
+  short_description: "Install the standalone Mac or Windows dictation app"
+  default_prompt: "Use $install-tritonai-dictation to install and open TritonAI Dictation on this computer."
