@@ -18,8 +18,8 @@ No manual ZIP download, GitHub login or administrator account is required. Harne
 
 | Platform | Current pilot | How it works |
 | --- | --- | --- |
-| Apple silicon, macOS 13 or newer | [0.3.7](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.3.7) | Dictate at the cursor or review text in the app. |
-| Windows x64 with WebView2 | [0.3.7](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.3.7) | Hold **F8** to dictate at the cursor or review text in the app. |
+| Apple silicon, macOS 13 or newer | [0.3.8](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.3.8) | Dictate at the cursor or review text in the app. |
+| Windows x64 with WebView2 | [0.3.8](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.3.8) | Hold **F8** to dictate at the cursor or review text in the app. |
 
 The Mac app is ad hoc signed and unnotarized. The Windows build is unsigned. Live audio still needs testing on a Windows device. If device policy blocks installation, keep protections in place and contact the distributor.
 
@@ -38,9 +38,9 @@ Use **Start dictation** and **Stop** for in-app review. Audio is processed throu
 
 ## Upgrading
 
-Starting with 0.3.7, Dictation checks the public installer version on launch and daily while running. When a newer version is available, look for **Update available** in Dictation or open its menu bar or system tray menu. You can also choose **Settings → Check for updates**. The notice leaves your editor in front. You decide when to install. For 0.3.6 and earlier, ask Harness to update once to get these notices.
+Dictation checks for updates at launch and daily while running. Choose **Update available → Download and Install** or check manually in **Settings**. Save any text and settings first. Dictation verifies the signed release information and download, backs up the previous app and reopens. You can choose **Later** to keep working. If you have version 0.3.7 or earlier, ask Harness to “Update TritonAI Dictation” once to get the button.
 
-Finish recording, then quit Dictation from the Mac menu bar or Windows system tray before updating. The installer verifies recognized earlier builds and keeps a rollback copy. Settings remain in place. macOS may ask for microphone or Accessibility permission again. If an enabled entry is stale, refresh only TritonAI Dictation's entry for the new copy in your Applications folder.
+For a Harness upgrade, finish recording, then quit Dictation from the Mac menu bar or Windows system tray before updating. The installer verifies recognized earlier builds and keeps a rollback copy. Settings remain in place. macOS may ask for microphone or Accessibility permission again. If an enabled entry is stale, refresh only TritonAI Dictation's entry for the new copy in your Applications folder.
 
 ## Instructions for Harness
 
