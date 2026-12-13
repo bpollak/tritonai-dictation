@@ -20,8 +20,8 @@ No manual ZIP download, GitHub login or administrator account is required. Harne
 
 | Platform | Current pilot | How it works |
 | --- | --- | --- |
-| Apple silicon, macOS 13 or newer | [0.3.21](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.3.21) | Dictate at the cursor or review text in the app. |
-| Windows x64 with WebView2 | [0.3.21](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.3.21) | Hold **F8** to dictate at the cursor or review text in the app. |
+| Apple silicon, macOS 13 or newer | [0.3.22](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.3.22) | Dictate at the cursor or review text in the app. |
+| Windows x64 with WebView2 | [0.3.22](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.3.22) | Hold **F8** to dictate at the cursor or review text in the app. |
 
 The Mac app is signed with Developer ID and notarized by Apple. The Windows build is unsigned. Live audio still needs testing on a Windows device. If device policy blocks installation, keep protections in place and contact the distributor.
 
@@ -49,6 +49,7 @@ Use **Start dictation** and **Stop** for in-app review. Audio is processed throu
 Open **Settings** and choose a section on the left. In a small window, use the menu at the top. You can switch sections while you edit. Choose **Save settings** once to keep all your changes or **Cancel** to discard them.
 
 - **Dictation** controls how you start speaking and where your words go. Hold the key while you talk or press it once to start and again to stop.
+- **Speech & editing** lets you choose a spoken language and turn on the voice editing shortcut.
 - **Writing style** shows how cleanup and formatting change an example as you edit.
 - **App formatting** lets you choose a different writing style for each supported app.
 - **Vocabulary** lets you correct names or phrases that Dictation gets wrong.
@@ -82,6 +83,23 @@ In **Settings → Dictation**, turn on **Record for up to 5 minutes**. Choose **
 Choose **Vocabulary** on the main screen or in **Settings**. Under **When you see**, enter the phrase that Dictation gets wrong. Under **Write instead**, enter your preferred spelling. For example, change **triton ai** to **TritonAI**. Choose **Save settings**. Edit or remove a row and save to change it.
 
 The list starts empty. Save up to 50 phrases on this device. Avoid sensitive terms. Dictation applies whole phrases locally, even with AI cleanup off. The list is never sent to the Gateway. Use **Original** to review the speech transcript before copying.
+
+**Edit selected text by voice**
+
+1. In **Settings → Speech & editing**, turn on **Voice editing** and choose **Save settings**. This separate shortcut is off by default. On a Mac, allow Accessibility access.
+2. Highlight a short passage in an editable field in another app. Press **Control + Shift + 9** once. On a Mac, use Control, not Command. Wait for the timer.
+3. Say “Make this shorter” or “Translate this into Spanish.” Press **Control + Shift + 9** again to stop. The TritonAI Gateway receives your recording, selected text and spoken instruction even if AI cleanup is off. Use only text you are allowed to send.
+4. Compare the suggestion with the original. Check names, numbers and meaning. Choose **Accept** to replace the selection, **Try again** to record a new request for the same passage or **Cancel** to discard the edit.
+
+Some editors cannot share or replace a selection. If Dictation cannot confirm a replacement, check the original field before using **Copy text**. The review clears after two minutes.
+
+**Choose the language you speak**
+
+In **Settings → Speech & editing**, choose English, Spanish or French and save. This sets the language of your speech, including editing instructions. English is the default. Spanish and French keep the original transcription unless you choose **AI prompt**. English cleanup, vocabulary and voice commands stay saved for when you switch back.
+
+**Organize an AI prompt**
+
+Choose **AI prompt** under **Writing style** or for one app under **App formatting**. Say “Draft an email. Context: orientation starts Friday. Keep it brief.” Dictation groups the request under Task, Context and Requirements on your device. It leaves simple requests alone. Review your prompt in the destination app before sending it.
 
 **Start Dictation when you sign in**
 
