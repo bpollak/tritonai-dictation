@@ -2,7 +2,7 @@
 
 Dictate into the text field where you're working on Mac or Windows. The app runs independently after TritonAI Harness installs it. You can quit Harness and keep using Dictation.
 
-Open **Settings** at any time, including before connecting, to read the [Privacy Statement](https://tritonai.ucsd.edu/developer-apis/dictation-privacy.html) and [Terms of Use](https://tritonai.ucsd.edu/developer-apis/dictation-terms.html) in your browser.
+Open **Settings → About & updates** at any time, including before connecting, to read the [Privacy Statement](https://tritonai.ucsd.edu/developer-apis/dictation-privacy.html) and [Terms of Use](https://tritonai.ucsd.edu/developer-apis/dictation-terms.html) in your browser.
 
 ## Install or update with TritonAI Harness
 
@@ -20,8 +20,8 @@ No manual ZIP download, GitHub login or administrator account is required. Harne
 
 | Platform | Current pilot | How it works |
 | --- | --- | --- |
-| Apple silicon, macOS 13 or newer | [0.3.18](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.3.18) | Dictate at the cursor or review text in the app. |
-| Windows x64 with WebView2 | [0.3.18](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.3.18) | Hold **F8** to dictate at the cursor or review text in the app. |
+| Apple silicon, macOS 13 or newer | [0.3.19](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.3.19) | Dictate at the cursor or review text in the app. |
+| Windows x64 with WebView2 | [0.3.19](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.3.19) | Hold **F8** to dictate at the cursor or review text in the app. |
 
 The Mac app is signed with Developer ID and notarized by Apple. The Windows build is unsigned. Live audio still needs testing on a Windows device. If device policy blocks installation, keep protections in place and contact the distributor.
 
@@ -44,17 +44,28 @@ When the window is open, Triton listens while you speak. The waves behind him fo
 
 Use **Start dictation** and **Stop** for in-app review. Audio is processed through the TritonAI Gateway using self-hosted models with cloud fallback disabled.
 
+### Find a setting
+
+Open **Settings** and choose a section on the left. In a small window, use the menu at the top. You can switch sections while you edit. Choose **Save settings** once to keep all your changes or **Cancel** to discard them.
+
+- **Dictation** controls how you start speaking and where your words go. Hold the key while you talk or press it once to start and again to stop.
+- **Writing style** shows how cleanup and formatting change an example as you edit.
+- **Vocabulary** lets you correct names or phrases that Dictation gets wrong.
+- **Voice commands** lets you say punctuation and line breaks.
+- **Setup** manages your connection. Select **Choose a microphone or run checks** to test your microphone, shortcut and permissions. Save or cancel edits before opening the checks. The microphone choice lasts until you quit.
+- **About & updates** has the update button, release notes, guide, privacy statement and terms of use.
+
 ### AI cleanup and custom vocabulary
 
 **Start dictation** checks plain, unpunctuated speech by default. Dictation skips the second model request for text that already has punctuation or contains numbers. For eligible text, the model can approve an initial capital and final period. The keyboard shortcut skips AI cleanup by default.
 
-Choose **Vocabulary** on the main screen or in **Settings**. Under **When you see**, enter the phrase that Dictation gets wrong. Under **Write instead**, enter your preferred spelling. For example, change **triton ai** to **TritonAI**. Choose **Save vocabulary**. Edit or remove a row and save to change it.
+Choose **Vocabulary** on the main screen or in **Settings**. Under **When you see**, enter the phrase that Dictation gets wrong. Under **Write instead**, enter your preferred spelling. For example, change **triton ai** to **TritonAI**. Choose **Save settings**. Edit or remove a row and save to change it.
 
 The list starts empty. Save up to 50 phrases on this device. Avoid sensitive terms. Dictation applies whole phrases locally, even with AI cleanup off. The list is never sent to the Gateway. Use **Original** to review the speech transcript before copying.
 
 ### Writing style
 
-Choose **Style** on the main screen or in **Settings**. Turn on either switch, choose **Save style** and use **Try sample** to compare the result with **Original**. All three preferences start off and work locally, even with AI cleanup disabled.
+Choose **Style** on the main screen or **Writing style** in **Settings**. Try a switch or select a format. Compare the example with the result below it. No microphone or internet connection is needed for this preview. It uses a built-in sentence and leaves out your personal vocabulary. **Automatic by app** shows an Outlook example. All three choices start off and work even when AI cleanup is off.
 
 - **Remove filler words** skips standalone sounds such as “um,” “uh” and “erm.” It keeps words such as “like” and “you know.”
 - **Remove false starts** shortens repeated openings such as “we should, we should go” and interrupted words such as “doc- document.” It leaves corrections such as “Friday, actually Monday” for you to decide.
@@ -70,7 +81,7 @@ Automatic mode leaves browser tabs, unknown apps, Antigravity IDE and recordings
 
 ### Voice commands
 
-Choose **Commands** on the main screen or in **Settings**, turn on **Use commands**, then choose **Save commands**. This setting starts off. Choose **Try sample** to see an example without recording. Use **Original** to compare the words with the formatted text.
+Choose **Commands** on the main screen or **Voice commands** in **Settings**, turn on **Use commands**, then choose **Save settings**. This setting starts off. Choose **Try sample** to see an example without recording. Use **Original** to compare the words with the formatted text.
 
 Say “dictation” before each command. For example, “Ready dictation question mark” becomes “Ready?” You can say **comma**, **period**, **question mark**, **exclamation point**, **colon**, **semicolon** or **dash** after “dictation”. Say **dictation new line** for one break, **dictation new paragraph** for a blank line or **dictation bullet** before each list item.
 
@@ -78,7 +89,7 @@ Commands work on the transcript, even when AI cleanup is off. They run on this d
 
 ## Upgrading
 
-Read the [Dictation release notes](https://tritonai.ucsd.edu/developer-apis/dictation-release-notes.html) in Settings or from the update prompt before installing. Dictation checks for updates at launch and daily while running. Choose **Update available → Download and Install** or check manually in **Settings**. Save any text and settings first. Dictation verifies the signed release information and download, backs up the previous app and reopens. You can choose **Later** to keep working. If you have version 0.3.7 or earlier, ask Harness to “Update TritonAI Dictation” once to get the button.
+Read the [Dictation release notes](https://tritonai.ucsd.edu/developer-apis/dictation-release-notes.html) in **Settings → About & updates** or from the update prompt before installing. Dictation checks for updates at launch and daily while running. Choose **Update available → Download and Install** or check manually in **Settings → About & updates**. Save any text and settings first. Dictation verifies the signed release information and download, backs up the previous app and reopens. You can choose **Later** to keep working. If you have version 0.3.7 or earlier, ask Harness to “Update TritonAI Dictation” once to get the button.
 
 For a Harness upgrade, finish recording, then quit Dictation from the Mac menu bar or Windows system tray before updating. The installer verifies recognized earlier builds and keeps a rollback copy. Settings remain in place.
 
