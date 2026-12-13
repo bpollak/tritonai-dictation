@@ -8,7 +8,7 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference='Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $release = Get-Content -LiteralPath (Join-Path $root 'release.json') -Raw | ConvertFrom-Json
-$version = $release.version
+$version = $release.windows.version
 if ($version -notmatch '^\d+\.\d+\.\d+$') { throw 'Invalid release version.' }
 $exe = 'TritonAI Dictation.exe'
 function Assert-DictationFiles([string]$Folder) {

@@ -1,19 +1,19 @@
 ---
 name: install-tritonai-dictation
-description: Install, open, or check the standalone TritonAI Dictation desktop app on a Mac or Windows PC. Use when someone asks "Install TritonAI Dictation" or wants to set up the standalone Triton AI Dictation app. Exclude dictating in a Harness chat and operating system voice typing.
+description: Install, update, open or check standalone TritonAI Dictation on Mac or Windows. Use for requests to install the latest Triton AI Dictation app. Exclude chat dictation and operating system voice typing.
 ---
 
 # Install TritonAI Dictation
 
-A request to install the app authorizes the per-user installation. For a question about installation, explain the process. For a status check, use the read-only status command. Respect the user's choice about opening the app and normal Harness and OS permission prompts.
+For questions, explain setup. For status or open requests, use the local commands below. For an install or update, use a fresh copy of the installer from [the official repository](https://github.com/bpollak/tritonai-dictation). Follow the README once to get the current main branch, even if a personal skill is cached. If already working from that fresh copy, continue here. Use the accompanying pinned files for an explicitly requested offline kit or tagged version.
 
-Resolve the script relative to this SKILL.md. Use the absolute path, including quotes. Do not assume the chat's current folder is the skill directory.
+Review the downloaded script. Resolve its path relative to the freshly fetched SKILL.md. Respect the user's choice about launch and any Harness or OS permission prompts.
 
-- **macOS on Apple silicon** Run `/bin/bash "<skill directory>/scripts/install-mac.sh" install`. Use `status` to check or `open` to launch an existing installation. Add `--no-open` after `install` if requested.
-- **Windows x64** Run `powershell.exe -NoProfile -File "<skill directory>\scripts\install-windows.ps1" -Action Install`. Use `-Action Status`, `-Action Open` or `-Action Install -NoOpen` as appropriate.
+- **Apple silicon Mac** Run `/bin/bash "<skill directory>/scripts/install-mac.sh" install`. Use `status` or `open` for an existing app. Add `--no-open` after `install` if requested. Use the manifest's top-level version. For a recognized older build, have the user finish any recording and quit Dictation before upgrading. Report the backup location printed by the script.
+- **Windows x64** Run `powershell.exe -NoProfile -File "<skill directory>\scripts\install-windows.ps1" -Action Install`. Use `-Action Status`, `-Action Open` or `-Action Install -NoOpen` as appropriate. Use the version in `windows.version`.
 
-The script gets the matching package from [GitHub Releases](https://github.com/bpollak/tritonai-dictation/releases) if it is not already available locally, verifies its SHA-256 digest, installs to the user's own Applications or Programs folder and launches the independent app. It needs no manual download, GitHub login or administrator account. Report the result and version from the script. A launch request alone does not prove the app opened. If the OS blocks this pilot build, report the restriction. If it stops, explain the actual error. Do not substitute an unverified download, bypass system policy, install dependencies, overwrite another version or change speech or privacy settings.
+The installer downloads the platform package from GitHub Releases if needed and verifies its checksum. No manual download, GitHub login or administrator account is needed. Report the verified version and distinguish a launch request from a confirmed open window. Never force quit, bypass device policy, replace an unknown build, extract Harness credentials, change privacy settings or record audio during installation.
 
-Once installed, tell the user they can quit Harness and start Dictation directly. If Dictation says **Setup needed**, use **Settings → Use campus key** when offered, or **Enter key** inside Dictation with their own [TritonAI key](https://tritonai.ucsd.edu/developer-apis/start.html). Keep credentials out of chat, scripts and command arguments. Never extract Harness credentials or copy its configuration.
+After installation the user can quit Harness. If setup is needed, use an available campus connection or enter a personal [TritonAI key](https://tritonai.ucsd.edu/developer-apis/start.html) inside Dictation. Never put keys in chat or command arguments.
 
-For first use, let the user choose **Check mic** and allow microphone access. Dictation follows the system default. Use **Start dictation**, **Stop**, then **Copy text**. The two on-premises model routes are verified by the app. Never start a recording or submit a transcription during installation.
+On Mac, point out **Check mic**, Accessibility for insertion, **Hide to menu bar** and the shortcut shown in Dictation. Hold the shortcut in the target field, speak and release. Upgrades may require renewed macOS permissions. On Windows, use **Start dictation**, **Stop** and **Copy text**.

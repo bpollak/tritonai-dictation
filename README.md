@@ -1,40 +1,50 @@
 # TritonAI Dictation
 
-A standalone desktop app for English dictation. This public pilot supports Apple silicon Macs running macOS 13 or newer and Windows x64 PCs with Microsoft Edge WebView2.
+Dictate into the text field where you're working on a Mac. The app runs independently after TritonAI Harness installs it. You can quit Harness and keep using Dictation.
 
-## Install with TritonAI Harness
+## Install or update with TritonAI Harness
 
-Paste this into a new Harness chat on the computer where you want to dictate.
+Paste this into Harness on the computer where you want to dictate.
 
-> Install and open TritonAI Dictation from https://github.com/bpollak/tritonai-dictation. Follow the README for my computer.
+> Install or update TritonAI Dictation to the latest version for this computer from https://github.com/bpollak/tritonai-dictation. Follow the README and open the app when it's ready.
 
-Include the link so Harness can find the installer on a new computer. The installer downloads the matching [v0.2.1 release](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.2.1), checks its SHA-256 digest, installs it for your account and requests launch. You can quit Harness afterward. Open **TritonAI Dictation** from your Applications folder or Windows Start menu.
+No manual ZIP download, GitHub login or administrator account is required. Harness needs permission to download and run the installer.
 
-You don't need a GitHub account, administrator access or a manual ZIP download. Harness needs permission to download files and run the installer. The Mac build is ad hoc signed and hasn't been notarized. The Windows build is unsigned and still needs native Windows testing. If your computer blocks the pilot, keep security settings in place and contact the distributor.
+| Platform | Current pilot | How it works |
+| --- | --- | --- |
+| Apple silicon, macOS 13 or newer | [0.3.4](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.3.4) | Dictate at the cursor or review text in the app. |
+| Windows x64 with WebView2 | [0.2.1](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.2.1) | Review the result and choose **Copy text**. |
+
+The Mac app is ad hoc signed and unnotarized. The Windows build is unsigned and hasn't been tested on a Windows desktop. If device policy blocks installation, keep protections in place and contact the distributor.
 
 ## First use
 
-1. In Dictation, open **Settings** and choose **Use campus key** if available. Otherwise use **Enter key** with your own [TritonAI Gateway key](https://tritonai.ucsd.edu/developer-apis/start.html). Keep keys out of chat.
-2. Select **Check mic** and grant microphone access when prompted. Dictation uses your system's default input.
-3. Select **Start dictation**, speak, then select **Stop**. Use **Copy text** to paste the result into another app.
+1. When the app says **Connected**, the saved connection is ready. If it says **Setup needed**, choose **Connect** and use an existing campus connection or enter your own [TritonAI Gateway key](https://tritonai.ucsd.edu/developer-apis/start.html) in Dictation. Keep credentials out of chat. The installer includes no key.
+2. Choose **Check mic** and allow microphone access. Dictation follows your system's default input.
+3. On Mac, enable **Insert at the cursor in other apps** in Settings. Allow TritonAI Dictation in macOS **Privacy & Security → Accessibility**. Choose **Hide to menu bar**.
+4. Click a text field, hold the shortcut shown in Dictation (Right Option by default on new Macs), speak, then release. Keep the cursor in place until the text appears. If the bubble says **Review**, check the field first, then reopen Dictation from the menu bar within two minutes. Dictation never submits the field.
 
-Audio goes to UC San Diego's TritonAI Gateway for transcription. The app checks for self-hosted, on-premises Cohere Transcribe and uses GLM 5.3 Flash for optional cleanup. It requests no cloud fallback. Installation itself doesn't record audio.
+Use **Start dictation** and **Stop** for in-app review. Audio is processed through the TritonAI Gateway using self-hosted models with cloud fallback disabled.
+
+## Upgrading on Mac
+
+Quit Dictation from the menu bar before updating. The installer verifies recognized earlier builds and keeps a rollback copy. Settings remain in place. macOS may ask for microphone or Accessibility permission again. If an enabled entry is stale, refresh only TritonAI Dictation's entry for the new copy in your Applications folder.
 
 ## Instructions for Harness
 
-For an install request, use a fresh temporary directory. Fetch the tagged installer with the command below if Git is available.
+For each install or update, fetch a fresh copy of the default branch into a new temporary directory. This avoids using a cached skill or an old release tag. With Git, run
 
 ```sh
-git clone --depth 1 --branch v0.2.1 https://github.com/bpollak/tritonai-dictation.git
+git clone --depth 1 --branch main https://github.com/bpollak/tritonai-dictation.git
 ```
 
-Without Git, download `SKILL.md`, `release.json` and the appropriate script from the [tagged installer](https://github.com/bpollak/tritonai-dictation/tree/v0.2.1/skills/install-tritonai-dictation). Use the following HTTPS base URL and keep the script under `scripts/`.
+Without Git, get the current commit SHA from [the main branch](https://api.github.com/repos/bpollak/tritonai-dictation/commits/main). Use that same 40-character SHA for all three downloads. Under the following base URL, download `SKILL.md`, `release.json` and the matching `scripts/install-mac.sh` or `scripts/install-windows.ps1`. Preserve the scripts directory.
 
 ```text
-https://raw.githubusercontent.com/bpollak/tritonai-dictation/v0.2.1/skills/install-tritonai-dictation/
+https://raw.githubusercontent.com/bpollak/tritonai-dictation/<SHA>/skills/install-tritonai-dictation/
 ```
 
-Read [SKILL.md](skills/install-tritonai-dictation/SKILL.md) and review the script. From the directory containing `SKILL.md`, run only the command for this computer.
+Review the [skill](skills/install-tritonai-dictation/SKILL.md) and installer. From the directory containing SKILL.md run the matching command.
 
 **Apple silicon Mac**
 
@@ -48,4 +58,4 @@ Read [SKILL.md](skills/install-tritonai-dictation/SKILL.md) and review the scrip
 powershell.exe -NoProfile -File ".\scripts\install-windows.ps1" -Action Install
 ```
 
-Respect system and Harness permission prompts. Stop on an integrity error or policy block. Report the verified version and whether the app opened. Leave key entry and microphone setup to the user.
+Report the verified version for this platform and whether the app opened. Respect permission prompts. Stop on a checksum mismatch, unknown installation or policy block. Never request a key in chat or start a recording during installation.

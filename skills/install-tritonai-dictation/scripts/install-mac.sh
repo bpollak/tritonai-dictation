@@ -21,25 +21,48 @@ folder="$HOME/Applications"
 app="$folder/$appName"
 binary='Contents/MacOS/tritonai-dictation'
 verify_app() {
-  local bundle="$1" plist="$1/Contents/Info.plist"
+  local bundle="$1" plist="$1/Contents/Info.plist" want="${2:-$version}" hash="${3:-$exeHash}"
   [ -d "$bundle" ] && [ ! -L "$bundle" ] && [ -x "$bundle/$binary" ] &&
     [ -z "$(find "$bundle" -type l -print -quit)" ] &&
     [ "$(plutil -extract CFBundleIdentifier raw -o - "$plist")" = 'edu.ucsd.tritonai.dictation.preview' ] &&
-    [ "$(plutil -extract CFBundleShortVersionString raw -o - "$plist")" = "$version" ] &&
+    [ "$(plutil -extract CFBundleShortVersionString raw -o - "$plist")" = "$want" ] &&
     [ "$(plutil -extract CFBundleExecutable raw -o - "$plist")" = tritonai-dictation ] &&
-    [ "$(shasum -a 256 "$bundle/$binary" | cut -d' ' -f1)" = "$exeHash" ] &&
+    [ "$(shasum -a 256 "$bundle/$binary" | cut -d' ' -f1)" = "$hash" ] &&
     codesign --verify --deep --strict "$bundle"
 }
+installed=''
+oldHash=''
 if [ -e "$app" ] || [ -L "$app" ]; then
-  # Preserve an earlier local pilot with an exact, reviewed executable.
-  if ! verify_app "$app"; then
-    version=0.2.0
-    exeHash=d75f67da6832cec7a63f1bd70d8af293e554659376962d8e93ab91c66708b885
-    verify_app "$app" || fail 'An existing app differs from both verified builds. Left it untouched.'
+  if verify_app "$app"; then
+    installed=$version
+  else
+    # Only upgrade explicitly recognized, signed pilot executables.
+    i=0
+    while prior=$(get "mac.previous.$i.version" 2>/dev/null); do
+      previousHash=$(get "mac.previous.$i.executableSha256")
+      if verify_app "$app" "$prior" "$previousHash"; then
+        installed=$prior
+        oldHash=$previousHash
+        break
+      fi
+      i=$((i+1))
+    done
+    [ -n "$installed" ] || fail 'Unrecognized app or version. Existing installation left untouched.'
   fi
-  echo "Already installed and verified TritonAI Dictation $version in $folder."
-else
-  [ "$action" = install ] || fail 'TritonAI Dictation is not installed for this user.'
+  echo "Installed and verified TritonAI Dictation $installed in $folder."
+elif [ "$action" != install ]; then
+  fail 'TritonAI Dictation is not installed for this user.'
+fi
+ensure_closed() {
+  local pid
+  for pid in $(pgrep -x tritonai-dictation || true); do
+    if [ "$(ps -p "$pid" -o comm= 2>/dev/null || true)" = "$app/$binary" ]; then
+      fail 'Quit TritonAI Dictation from its menu bar icon, then run the installer again.'
+    fi
+  done
+}
+if [ "$action" = install ] && [ "$installed" != "$version" ]; then
+  if [ -n "$installed" ]; then ensure_closed; fi
   archive='TritonAI Dictation - Mac arm64.zip'
   expected=$(get mac.sha256)
   src=''
@@ -50,9 +73,16 @@ else
   if [ -z "$src" ] && [ "${TRITONAI_INSTALL_OFFLINE:-0}" = 1 ]; then
     fail "Missing verified local package. Network installation is disabled."
   fi
+  [ ! -L "$folder" ] || fail 'The Applications folder is a link. Nothing installed.'
   mkdir -p "$folder"
   stage=$(mktemp -d "$folder/.tritonai-install.XXXXXXXX")
-  cleanup() { if [ -d "$stage" ]; then find "$stage" -depth -delete; fi; }
+  rollback=''
+  cleanup() {
+    if [ -n "$rollback" ] && [ -d "$rollback/previous.app" ] && [ ! -e "$app" ] && [ ! -L "$app" ]; then
+      mv -n "$rollback/previous.app" "$app" || echo "Previous build retained at $rollback/previous.app" >&2
+    fi
+    if [ -d "$stage" ]; then find "$stage" -depth -delete; fi
+  }
   trap cleanup EXIT
   trap 'exit 1' INT TERM HUP
   if [ -n "$src" ]; then
@@ -69,10 +99,23 @@ else
   ditto -x -k "$stage/payload.zip" "$stage/expanded"
   sourceApp="$stage/expanded/$appName"
   verify_app "$sourceApp" || fail 'Bundle verification failed. Nothing installed.'
+  if [ -n "$installed" ]; then
+    verify_app "$app" "$installed" "$oldHash" || fail 'The existing app changed. Nothing installed.'
+    ensure_closed
+    rollback=$(mktemp -d "$folder/.tritonai-backup-$installed.XXXXXXXX")
+    mv -n "$app" "$rollback/previous.app"
+    verify_app "$rollback/previous.app" "$installed" "$oldHash" || fail 'Backup verification failed.'
+    echo "Previous build retained at $rollback/previous.app"
+  fi
   [ ! -e "$app" ] && [ ! -L "$app" ] || fail 'The destination changed. Run the status check.'
   mv -n "$sourceApp" "$app"
-  verify_app "$app" || fail 'Installation could not be verified.'
+  if ! verify_app "$app"; then
+    if [ ! -e "$sourceApp" ] && [ ! -L "$app" ]; then mv -n "$app" "$sourceApp"; fi
+    fail 'Installation could not be verified.'
+  fi
   echo "Installed and verified TritonAI Dictation $version in $folder."
+elif [ "$installed" != "$version" ]; then
+  echo "Version $version is available. Run install to upgrade."
 fi
 if [ "$action" != status ] && [ "$flag" != --no-open ]; then
   open "$app" || fail 'Installed. macOS did not open Dictation. Check with the app distributor.'
