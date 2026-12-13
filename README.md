@@ -2,6 +2,8 @@
 
 Dictate into the text field where you're working on Mac or Windows. The app runs independently after TritonAI Harness installs it. You can quit Harness and keep using Dictation.
 
+Open **Settings** at any time, including before connecting, to read the [Privacy Statement](https://tritonai.ucsd.edu/developer-apis/dictation-privacy.html) and [Terms of Use](https://tritonai.ucsd.edu/developer-apis/dictation-terms.html) in your browser.
+
 ## Install or update with TritonAI Harness
 
 If **TritonAI Dictation** is in your Harness skills, just ask
@@ -18,8 +20,8 @@ No manual ZIP download, GitHub login or administrator account is required. Harne
 
 | Platform | Current pilot | How it works |
 | --- | --- | --- |
-| Apple silicon, macOS 13 or newer | [0.3.8](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.3.8) | Dictate at the cursor or review text in the app. |
-| Windows x64 with WebView2 | [0.3.8](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.3.8) | Hold **F8** to dictate at the cursor or review text in the app. |
+| Apple silicon, macOS 13 or newer | [0.3.9](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.3.9) | Dictate at the cursor or review text in the app. |
+| Windows x64 with WebView2 | [0.3.9](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.3.9) | Hold **F8** to dictate at the cursor or review text in the app. |
 
 The Mac app is ad hoc signed and unnotarized. The Windows build is unsigned. Live audio still needs testing on a Windows device. If device policy blocks installation, keep protections in place and contact the distributor.
 
@@ -29,6 +31,8 @@ The Mac app is ad hoc signed and unnotarized. The Windows build is unsigned. Liv
 2. Choose **Check mic** and allow microphone access. Dictation follows your system's default input.
 3. Enable **Insert at the cursor in other apps** in Settings. On Mac, allow TritonAI Dictation in **Privacy & Security → Accessibility**, then choose **Hide to menu bar**. On Windows, choose **Hide to system tray**.
 4. Click a text field, hold the shortcut shown in Dictation (Right Option on Mac or F8 on Windows by default), speak, then release. Keep the cursor in place until the text appears. If the bubble says **Review**, check the field first, then reopen Dictation from the menu bar or tray within two minutes. Dictation never submits the field.
+
+On Mac, click inside **Message** in Muse or **Ask anything** in Antigravity. Keep that chat in front until your draft appears. You decide when to send it.
 
 Use an editable field with no text selected. If you change fields, move the cursor or use an unsupported editor, Dictation may keep the result for review. Check the field before choosing **Copy text**. On Windows, **Test insertion** before connecting lets you try the shortcut in a blank document with a sample sentence. Use it within 30 seconds.
 
