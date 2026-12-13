@@ -20,21 +20,23 @@ No manual ZIP download, GitHub login or administrator account is required. Harne
 
 | Platform | Current pilot | How it works |
 | --- | --- | --- |
-| Apple silicon, macOS 13 or newer | [0.3.11](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.3.11) | Dictate at the cursor or review text in the app. |
-| Windows x64 with WebView2 | [0.3.11](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.3.11) | Hold **F8** to dictate at the cursor or review text in the app. |
+| Apple silicon, macOS 13 or newer | [0.3.12](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.3.12) | Dictate at the cursor or review text in the app. |
+| Windows x64 with WebView2 | [0.3.12](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.3.12) | Hold **F8** to dictate at the cursor or review text in the app. |
 
 The Mac app is signed with Developer ID and notarized by Apple. The Windows build is unsigned. Live audio still needs testing on a Windows device. If device policy blocks installation, keep protections in place and contact the distributor.
 
 ## First use
 
 1. When the app says **Connected**, the saved connection is ready. If it says **Setup needed**, choose **Connect** and use an existing campus connection or enter your own [TritonAI Gateway key](https://tritonai.ucsd.edu/developer-apis/start.html) in Dictation. Keep credentials out of chat. The installer includes no key.
-2. Choose **Check mic** and allow microphone access. Dictation follows your system's default input.
+2. Open **Setup & diagnostics**. Use the system default or choose a microphone until you quit. Choose **Check mic** for a local level check. If prompted, allow access and try again.
 3. Enable **Insert at the cursor in other apps** in Settings. On Mac, allow TritonAI Dictation in **Privacy & Security → Accessibility**, then choose **Hide to menu bar**. On Windows, choose **Hide to system tray**.
 4. Click a text field, hold the shortcut shown in Dictation (Right Option on Mac or F8 on Windows by default), speak, then release. Keep the cursor in place until the text appears. If the bubble says **Review**, check the field first, then reopen Dictation from the menu bar or tray within two minutes. Dictation never submits the field.
 
 On Mac, click inside **Message** in Muse or **Ask anything** in Antigravity. Keep that chat in front until your draft appears. You decide when to send it.
 
-Use an editable field with no text selected. If you change fields, move the cursor or use an unsupported editor, Dictation may keep the result for review. Check the field before choosing **Copy text**. On Windows, **Test insertion** before connecting lets you try the shortcut in a blank document with a sample sentence. Use it within 30 seconds.
+Use an editable field with no text selected. If you change fields, move the cursor or use an unsupported editor, Dictation may keep the result for review. Check the field before choosing **Copy text**.
+
+**Setup & diagnostics** (shown as **Setup** in small windows) pauses live shortcut dictation. Choose **Check connection** to verify your saved Gateway key or **Connect** to set one up. Use your saved shortcut in this window and look for **Detected**. To try insertion without recording, choose **Test insertion**, click a blank field in another app and use your shortcut within 30 seconds. Check the field for the sample sentence. Choose **Done** to return to dictation.
 
 When the window is open, Triton listens while you speak. The waves behind him follow the microphone level. He writes during transcription and asks for a decision when a clip needs review or a retry. Reduce Motion switches to still poses. The background shortcut keeps the main window hidden.
 
@@ -48,7 +50,7 @@ For a Harness upgrade, finish recording, then quit Dictation from the Mac menu b
 
 ### Upgrading from 0.3.10 or earlier on Mac
 
-Version 0.3.11 introduces a consistent signing identity so macOS can recognize Dictation across future updates. You may need to approve Microphone or Accessibility once during this change. If insertion still fails with Accessibility turned on, open **System Settings → Privacy & Security → Accessibility**. Remove only the old TritonAI Dictation entry and add the updated app from your Applications folder.
+Version 0.3.11 introduced a consistent signing identity so macOS can recognize Dictation across future updates. You may need to approve Microphone or Accessibility once during this change. If insertion still fails with Accessibility turned on, open **System Settings → Privacy & Security → Accessibility**. Remove only the old TritonAI Dictation entry and add the updated app from your Applications folder.
 
 ## Instructions for Harness
 

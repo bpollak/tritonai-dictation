@@ -16,6 +16,8 @@ The installer downloads the platform package from GitHub Releases if needed and 
 
 After installation the user can quit Harness. If setup is needed, use an available campus connection or enter a personal [TritonAI key](https://tritonai.ucsd.edu/developer-apis/start.html) inside Dictation. Never put keys in chat or command arguments.
 
+Point out **Setup & diagnostics** on both platforms. Users can check the connection, choose a mic until quit, check its level, verify the shortcut and test insertion with a sample sentence. Choose **Done** to resume dictation. Leave the checks to the user.
+
 On Mac, point out **Check mic**, Accessibility for insertion, **Hide to menu bar** and the shortcut shown in Dictation. Hold the shortcut in the target field, speak and release. Upgrades may require renewed macOS permissions. On Windows, choose **Hide to system tray**, click an editable field, hold **F8** by default, speak and release. Before connecting, **Test insertion** arms the next shortcut for 30 seconds with sample text. Use a blank document. On both platforms keep the cursor still with no selection. If insertion is uncertain, check the field first and reopen Dictation within two minutes to review. **Start dictation** in the app is for manual review and copy.
 
 Dictation checks for updates at launch and daily while running. Choose **Update available → Download and Install** or check manually in **Settings**. Save any text and settings first. Dictation verifies the signed release information and download, backs up the previous app and reopens. You can choose **Later** to keep working. If you have version 0.3.7 or earlier, ask Harness to “Update TritonAI Dictation” once to get the button.
