@@ -20,8 +20,8 @@ No manual ZIP download, GitHub login or administrator account is required. Harne
 
 | Platform | Current pilot | How it works |
 | --- | --- | --- |
-| Apple silicon, macOS 13 or newer | [0.3.17](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.3.17) | Dictate at the cursor or review text in the app. |
-| Windows x64 with WebView2 | [0.3.17](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.3.17) | Hold **F8** to dictate at the cursor or review text in the app. |
+| Apple silicon, macOS 13 or newer | [0.3.18](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.3.18) | Dictate at the cursor or review text in the app. |
+| Windows x64 with WebView2 | [0.3.18](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.3.18) | Hold **F8** to dictate at the cursor or review text in the app. |
 
 The Mac app is signed with Developer ID and notarized by Apple. The Windows build is unsigned. Live audio still needs testing on a Windows device. If device policy blocks installation, keep protections in place and contact the distributor.
 
@@ -52,6 +52,22 @@ Choose **Vocabulary** on the main screen or in **Settings**. Under **When you se
 
 The list starts empty. Save up to 50 phrases on this device. Avoid sensitive terms. Dictation applies whole phrases locally, even with AI cleanup off. The list is never sent to the Gateway. Use **Original** to review the speech transcript before copying.
 
+### Writing style
+
+Choose **Style** on the main screen or in **Settings**. Turn on either switch, choose **Save style** and use **Try sample** to compare the result with **Original**. All three preferences start off and work locally, even with AI cleanup disabled.
+
+- **Remove filler words** skips standalone sounds such as “um,” “uh” and “erm.” It keeps words such as “like” and “you know.”
+- **Remove false starts** shortens repeated openings such as “we should, we should go” and interrupted words such as “doc- document.” It leaves corrections such as “Friday, actually Monday” for you to decide.
+- **Formatting** lets you select a style for all dictation, choose **Automatic by app** for the shortcut, or leave **No extra formatting** selected. With automatic formatting and cursor insertion on, Dictation checks the destination app locally when you start the shortcut. It uses the app identity without reading the document, window title or website address. The app list is built in. The detected app is never saved or sent to the Gateway.
+
+| Style | Examples of automatic destinations | What changes in simple sentences |
+|---|---|---|
+| Email | Outlook, Apple Mail | Starts the message on a new paragraph after a greeting such as “Hi team,” and applies sentence capitalization and punctuation. |
+| Chat | Teams, Slack, and on Mac, Messages, Muse and Antigravity | Removes a short message’s final period. Keeps questions and exclamations. |
+| Document | Word, Notepad, Pages, Notes and TextEdit | Capitalizes the opening word and adds a missing final period. |
+
+Automatic mode leaves browser tabs, unknown apps, Antigravity IDE and recordings made in Dictation at their usual formatting. Choose a specific style manually for webmail or browser chat. Explicit voice commands take priority over style. Vocabulary applies last. Some editors receive line breaks as spaces during cursor insertion. Use **Copy text** to preserve the breaks.
+
 ### Voice commands
 
 Choose **Commands** on the main screen or in **Settings**, turn on **Use commands**, then choose **Save commands**. This setting starts off. Choose **Try sample** to see an example without recording. Use **Original** to compare the words with the formatted text.
@@ -62,7 +78,7 @@ Commands work on the transcript, even when AI cleanup is off. They run on this d
 
 ## Upgrading
 
-Dictation checks for updates at launch and daily while running. Choose **Update available → Download and Install** or check manually in **Settings**. Save any text and settings first. Dictation verifies the signed release information and download, backs up the previous app and reopens. You can choose **Later** to keep working. If you have version 0.3.7 or earlier, ask Harness to “Update TritonAI Dictation” once to get the button.
+Read the [Dictation release notes](https://tritonai.ucsd.edu/developer-apis/dictation-release-notes.html) in Settings or from the update prompt before installing. Dictation checks for updates at launch and daily while running. Choose **Update available → Download and Install** or check manually in **Settings**. Save any text and settings first. Dictation verifies the signed release information and download, backs up the previous app and reopens. You can choose **Later** to keep working. If you have version 0.3.7 or earlier, ask Harness to “Update TritonAI Dictation” once to get the button.
 
 For a Harness upgrade, finish recording, then quit Dictation from the Mac menu bar or Windows system tray before updating. The installer verifies recognized earlier builds and keeps a rollback copy. Settings remain in place.
 
