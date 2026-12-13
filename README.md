@@ -20,8 +20,8 @@ No manual ZIP download, GitHub login or administrator account is required. Harne
 
 | Platform | Current pilot | How it works |
 | --- | --- | --- |
-| Apple silicon, macOS 13 or newer | [0.3.20](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.3.20) | Dictate at the cursor or review text in the app. |
-| Windows x64 with WebView2 | [0.3.20](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.3.20) | Hold **F8** to dictate at the cursor or review text in the app. |
+| Apple silicon, macOS 13 or newer | [0.3.21](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.3.21) | Dictate at the cursor or review text in the app. |
+| Windows x64 with WebView2 | [0.3.21](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.3.21) | Hold **F8** to dictate at the cursor or review text in the app. |
 
 The Mac app is signed with Developer ID and notarized by Apple. The Windows build is unsigned. Live audio still needs testing on a Windows device. If device policy blocks installation, keep protections in place and contact the distributor.
 
@@ -50,6 +50,7 @@ Open **Settings** and choose a section on the left. In a small window, use the m
 
 - **Dictation** controls how you start speaking and where your words go. Hold the key while you talk or press it once to start and again to stop.
 - **Writing style** shows how cleanup and formatting change an example as you edit.
+- **App formatting** lets you choose a different writing style for each supported app.
 - **Vocabulary** lets you correct names or phrases that Dictation gets wrong.
 - **Text shortcuts** saves messages you can insert by saying a short phrase.
 - **Voice commands** lets you say punctuation and line breaks.
@@ -82,13 +83,23 @@ Choose **Vocabulary** on the main screen or in **Settings**. Under **When you se
 
 The list starts empty. Save up to 50 phrases on this device. Avoid sensitive terms. Dictation applies whole phrases locally, even with AI cleanup off. The list is never sent to the Gateway. Use **Original** to review the speech transcript before copying.
 
+**Start Dictation when you sign in**
+
+Open **Settings → Setup**, turn on **Launch at login** and choose **Save settings**. The next time you sign in, look for Dictation in the Mac menu bar or Windows system tray. It checks for updates and checks your saved connection if you have one. It leaves the microphone off. Turn the switch off and save again to stop automatic startup.
+
+**Choose a format for one app**
+
+In **Settings → App formatting**, choose an app, then a format. For example, choose **Chat** for Teams and **Email** for Outlook. Check the example and choose **Save settings**. Use your dictation shortcut with **Insert at the cursor in other apps** turned on. A browser choice applies to every tab.
+
+Choose **No extra formatting** to skip formatting in one app. Choose **Use writing style** and save to remove the exception. Apps without an exception follow the choice in **Writing style**.
+
 ### Writing style
 
 Choose **Style** on the main screen or **Writing style** in **Settings**. Try a switch or select a format. Compare the example with the result below it. No microphone or internet connection is needed for this preview. It uses a built-in sentence and leaves out your personal vocabulary. **Automatic by app** shows an Outlook example. These choices start off and work even when AI cleanup is off.
 
 - **Remove filler words** skips standalone sounds such as “um,” “uh” and “erm.” It keeps words such as “like” and “you know.”
 - **Remove false starts** shortens repeated openings such as “we should, we should go” and interrupted words such as “doc- document.”
-- **Formatting** lets you select a style for all dictation, choose **Automatic by app** for the shortcut, or leave **No extra formatting** selected. With automatic formatting and cursor insertion on, Dictation checks the destination app locally when you start the shortcut. It uses the app identity without reading the document, window title or website address. The app list is built in. The detected app is never saved or sent to the Gateway.
+- **Formatting** lets you select a style for all dictation, choose **Automatic by app** for the shortcut, or leave **No extra formatting** selected. With automatic formatting or an app exception and cursor insertion on, Dictation checks the destination app locally when you start the shortcut. It uses the app identity without reading the document, window title or website address. The app list is built in. Only the exceptions you choose are saved on this computer. Dictation does not keep a history of detected apps or send their names to the Gateway.
 
 | Style | Examples of automatic destinations | What changes in simple sentences |
 |---|---|---|
@@ -96,7 +107,7 @@ Choose **Style** on the main screen or **Writing style** in **Settings**. Try a 
 | Chat | Teams, Slack, and on Mac, Messages, Muse and Antigravity | Removes a short message’s final period. Keeps questions and exclamations. |
 | Document | Word, Notepad, Pages, Notes and TextEdit | Capitalizes the opening word and adds a missing final period. |
 
-Automatic mode leaves browser tabs, unknown apps, Antigravity IDE and recordings made in Dictation at their usual formatting. Choose a specific style manually for webmail or browser chat. Explicit voice commands take priority over style. Vocabulary applies last. Some editors receive line breaks as spaces during cursor insertion. Use **Copy text** to preserve the breaks.
+Without an exception, automatic mode leaves browser tabs, unknown apps, Antigravity IDE and recordings made in Dictation at their usual formatting. Choose a specific style manually for webmail or browser chat. Explicit voice commands take priority over style. Vocabulary applies last. Some editors receive line breaks as spaces during cursor insertion. Use **Copy text** to preserve the breaks.
 
 ### Voice commands
 
