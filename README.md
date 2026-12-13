@@ -4,18 +4,24 @@ Dictate into the text field where you're working on a Mac. The app runs independ
 
 ## Install or update with TritonAI Harness
 
-Paste this into Harness on the computer where you want to dictate.
+If **TritonAI Dictation** is in your Harness skills, just ask
 
-> Install or update TritonAI Dictation to the latest version for this computer from https://github.com/bpollak/tritonai-dictation. Follow the README and open the app when it's ready.
+> Install TritonAI Dictation.
+
+To get updates, ask “Update TritonAI Dictation.” The skill finds the latest verified installer.
+
+If your Harness does not have the skill yet, use this one-time setup prompt.
+
+> Add the personal skill from https://github.com/bpollak/tritonai-dictation/tree/main/skills/install-tritonai-dictation to my Harness. Install TritonAI Dictation and open it.
 
 No manual ZIP download, GitHub login or administrator account is required. Harness needs permission to download and run the installer.
 
 | Platform | Current pilot | How it works |
 | --- | --- | --- |
-| Apple silicon, macOS 13 or newer | [0.3.5](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.3.5) | Dictate at the cursor or review text in the app. |
-| Windows x64 with WebView2 | [0.2.1](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.2.1) | Review the result and choose **Copy text**. |
+| Apple silicon, macOS 13 or newer | [0.3.6](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.3.6) | Dictate at the cursor or review text in the app. |
+| Windows x64 with WebView2 | [0.3.6](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.3.6) | Review the result and choose **Copy text**. |
 
-The Mac app is ad hoc signed and unnotarized. The Windows build is unsigned and hasn't been tested on a Windows desktop. If device policy blocks installation, keep protections in place and contact the distributor.
+The Mac app is ad hoc signed and unnotarized. The Windows build is unsigned. Windows uses review and copy. Live audio still needs testing on a Windows device. If device policy blocks installation, keep protections in place and contact the distributor.
 
 ## First use
 
@@ -28,9 +34,9 @@ When the window is open, Triton listens while you speak. The waves behind him fo
 
 Use **Start dictation** and **Stop** for in-app review. Audio is processed through the TritonAI Gateway using self-hosted models with cloud fallback disabled.
 
-## Upgrading on Mac
+## Upgrading
 
-Quit Dictation from the menu bar before updating. The installer verifies recognized earlier builds and keeps a rollback copy. Settings remain in place. macOS may ask for microphone or Accessibility permission again. If an enabled entry is stale, refresh only TritonAI Dictation's entry for the new copy in your Applications folder.
+Finish recording, then quit Dictation from the Mac menu bar or Windows system tray before updating. The installer verifies recognized earlier builds and keeps a rollback copy. Settings remain in place. macOS may ask for microphone or Accessibility permission again. If an enabled entry is stale, refresh only TritonAI Dictation's entry for the new copy in your Applications folder.
 
 ## Instructions for Harness
 
@@ -45,6 +51,8 @@ Without Git, get the current commit SHA from [the main branch](https://api.githu
 ```text
 https://raw.githubusercontent.com/bpollak/tritonai-dictation/<SHA>/skills/install-tritonai-dictation/
 ```
+
+If the user asked to add the skill, copy the complete `skills/install-tritonai-dictation` folder to the personal skills directory in Harness. Keep any independent edits and verify discovery in a new thread.
 
 Review the [skill](skills/install-tritonai-dictation/SKILL.md) and installer. From the directory containing SKILL.md run the matching command.
 

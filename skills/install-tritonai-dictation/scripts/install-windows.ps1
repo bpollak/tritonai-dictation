@@ -11,10 +11,10 @@ $release = Get-Content -LiteralPath (Join-Path $root 'release.json') -Raw | Conv
 $version = $release.windows.version
 if ($version -notmatch '^\d+\.\d+\.\d+$') { throw 'Invalid release version.' }
 $exe = 'TritonAI Dictation.exe'
-function Assert-DictationFiles([string]$Folder) {
+function Assert-DictationFiles([string]$Folder, $Files = $release.windows.files) {
     if (-not (Test-Path -LiteralPath $Folder -PathType Container)) { throw 'Dictation folder is missing.' }
     $items = @(Get-ChildItem -Force -LiteralPath $Folder)
-    $expected = @($release.windows.files.psobject.Properties)
+    $expected = @($Files.psobject.Properties)
     if ($items.Count -ne $expected.Count) { throw 'The app folder contains unexpected files. No changes made.' }
     foreach ($item in @((Get-Item -LiteralPath $Folder)) + $items) {
         if ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) { throw 'Unexpected link in the app folder.' }
@@ -27,9 +27,15 @@ function Assert-DictationFiles([string]$Folder) {
         }
     }
 }
-function Install-DictationFiles([string]$Parent,[string]$Archive) {
+function Get-DictationVersion([string]$Folder) {
+    foreach ($item in @($release.windows) + @($release.windows.previous)) {
+        try { Assert-DictationFiles $Folder $item.files; return $item.version } catch { continue }
+    }
+    throw 'Unrecognized installation. Existing files are unchanged.'
+}
+function Install-DictationFiles([string]$Parent,[string]$Archive,[string]$Previous = '') {
     $folder = Join-Path $Parent 'TritonAI Dictation'
-    if (Test-Path -LiteralPath $folder) { throw 'Installation already exists.' }
+    if (!$Previous -and (Test-Path -LiteralPath $folder)) { throw 'Installation already exists.' }
     $stage = Join-Path $Parent ('.dictation-stage-' + [guid]::NewGuid().ToString('N'))
     [void][IO.Directory]::CreateDirectory($stage)
     try {
@@ -50,8 +56,21 @@ function Install-DictationFiles([string]$Parent,[string]$Archive) {
         Expand-Archive -LiteralPath $zip -DestinationPath $expanded
         $src = Join-Path $expanded 'Windows'
         Assert-DictationFiles $src
-        [IO.Directory]::Move($src,$folder)
-        Assert-DictationFiles $folder
+        $backup = $null
+        if ($Previous) {
+            if ((Get-DictationVersion $folder) -ne $Previous -or $Previous -eq $version) { throw 'Installation changed.' }
+            if (Get-Process -Name 'TritonAI Dictation' -ErrorAction SilentlyContinue) { throw 'Finish recording and quit Dictation before updating.' }
+            $backup = Join-Path $Parent ('.tritonai-backup-' + $Previous + '-' + [guid]::NewGuid().ToString('N'))
+            [IO.Directory]::Move($folder,$backup)
+            Write-Output "Previous installation saved at $backup"
+        }
+        try {
+            [IO.Directory]::Move($src,$folder)
+            Assert-DictationFiles $folder
+        } catch {
+            if ($backup -and !(Test-Path -LiteralPath $folder)) { [IO.Directory]::Move($backup,$folder) }
+            throw
+        }
     } finally {
         if (Test-Path -LiteralPath $stage) { Remove-Item -LiteralPath $stage -Recurse -Force }
     }
@@ -61,9 +80,11 @@ $local = [Environment]::GetFolderPath('LocalApplicationData')
 $parent = Join-Path $local 'Programs'
 $folder = Join-Path $parent 'TritonAI Dictation'
 $executable = Join-Path $folder $exe
-if (Test-Path -LiteralPath $folder) {
-    Assert-DictationFiles $folder
-    Write-Output "Already installed and verified TritonAI Dictation $version."
+$installed = ''
+if (Test-Path -LiteralPath $folder) { $installed = Get-DictationVersion $folder }
+if ($installed -and ($installed -eq $version -or $Action -ne 'Install')) {
+    Write-Output "Verified TritonAI Dictation $installed."
+    if ($installed -ne $version) { Write-Output "Update available to $version." }
 } else {
     if ($Action -ne 'Install') { throw 'TritonAI Dictation is not installed for this user.' }
     $name = 'TritonAI Dictation - Windows x64.zip'
@@ -72,7 +93,7 @@ if (Test-Path -LiteralPath $folder) {
         (Join-Path $local "TritonAI Dictation Installer\$version\$name")
     )
     $archive = $options | Where-Object { Test-Path -LiteralPath $_ -PathType Leaf } | Select-Object -First 1
-    Install-DictationFiles $parent $archive
+    Install-DictationFiles $parent $archive $installed
     Write-Output "Installed and verified TritonAI Dictation $version in $folder."
 }
 if ($Action -eq 'Install') {
