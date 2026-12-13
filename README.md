@@ -12,7 +12,7 @@ No manual ZIP download, GitHub login or administrator account is required. Harne
 
 | Platform | Current pilot | How it works |
 | --- | --- | --- |
-| Apple silicon, macOS 13 or newer | [0.3.4](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.3.4) | Dictate at the cursor or review text in the app. |
+| Apple silicon, macOS 13 or newer | [0.3.5](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.3.5) | Dictate at the cursor or review text in the app. |
 | Windows x64 with WebView2 | [0.2.1](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.2.1) | Review the result and choose **Copy text**. |
 
 The Mac app is ad hoc signed and unnotarized. The Windows build is unsigned and hasn't been tested on a Windows desktop. If device policy blocks installation, keep protections in place and contact the distributor.
@@ -23,6 +23,8 @@ The Mac app is ad hoc signed and unnotarized. The Windows build is unsigned and 
 2. Choose **Check mic** and allow microphone access. Dictation follows your system's default input.
 3. On Mac, enable **Insert at the cursor in other apps** in Settings. Allow TritonAI Dictation in macOS **Privacy & Security → Accessibility**. Choose **Hide to menu bar**.
 4. Click a text field, hold the shortcut shown in Dictation (Right Option by default on new Macs), speak, then release. Keep the cursor in place until the text appears. If the bubble says **Review**, check the field first, then reopen Dictation from the menu bar within two minutes. Dictation never submits the field.
+
+When the window is open, Triton listens while you speak. The waves behind him follow the microphone level. He writes during transcription and asks for a decision when a clip needs review or a retry. Reduce Motion switches to still poses. The background shortcut keeps the main window hidden.
 
 Use **Start dictation** and **Stop** for in-app review. Audio is processed through the TritonAI Gateway using self-hosted models with cloud fallback disabled.
 
