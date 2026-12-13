@@ -20,8 +20,8 @@ No manual ZIP download, GitHub login or administrator account is required. Harne
 
 | Platform | Current pilot | How it works |
 | --- | --- | --- |
-| Apple silicon, macOS 13 or newer | [0.3.22](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.3.22) | Dictate at the cursor or review text in the app. |
-| Windows x64 with WebView2 | [0.3.22](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.3.22) | Hold **F8** to dictate at the cursor or review text in the app. |
+| Apple silicon, macOS 13 or newer | [0.3.23](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.3.23) | Dictate at the cursor or review text in the app. |
+| Windows x64 with WebView2 | [0.3.23](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.3.23) | Hold **F8** to dictate at the cursor or review text in the app. |
 
 The Mac app is signed with Developer ID and notarized by Apple. The Windows build is unsigned. Live audio still needs testing on a Windows device. If device policy blocks installation, keep protections in place and contact the distributor.
 
@@ -86,9 +86,9 @@ The list starts empty. Save up to 50 phrases on this device. Avoid sensitive ter
 
 **Edit selected text by voice**
 
-1. In **Settings → Speech & editing**, turn on **Voice editing** and choose **Save settings**. This separate shortcut is off by default. On a Mac, allow Accessibility access.
-2. Highlight a short passage in an editable field in another app. Press **Control + Shift + 9** once. On a Mac, use Control, not Command. Wait for the timer.
-3. Say “Make this shorter” or “Translate this into Spanish.” Press **Control + Shift + 9** again to stop. The TritonAI Gateway receives your recording, selected text and spoken instruction even if AI cleanup is off. Use only text you are allowed to send.
+1. In **Settings → Speech & editing**, turn on **Voice editing** and choose **Save settings**. Voice editing starts off. You can change the **Editing key** here. Choose a different key from the one you use for dictation. If you enabled voice editing in 0.3.22, your shortcut stays Control + Shift + 9 until you change it. On a Mac, allow Accessibility access.
+2. Highlight a short passage in an editable field in another app. Tap your editing key once. The default is **Right Command** on Mac (the ⌘ key just to the right of the space bar) or **F9** on Windows. Wait for the timer.
+3. Say “Make this shorter” or “Translate this into Spanish.” Tap the same key again to stop. The TritonAI Gateway receives your recording, selected text and spoken instruction even if AI cleanup is off. Use only text you are allowed to send.
 4. Compare the suggestion with the original. Check names, numbers and meaning. Choose **Accept** to replace the selection, **Try again** to record a new request for the same passage or **Cancel** to discard the edit.
 
 Some editors cannot share or replace a selection. If Dictation cannot confirm a replacement, check the original field before using **Copy text**. The review clears after two minutes.
