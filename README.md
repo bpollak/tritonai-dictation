@@ -20,8 +20,8 @@ No manual ZIP download, GitHub login or administrator account is required. Harne
 
 | Platform | Current pilot | How it works |
 | --- | --- | --- |
-| Apple silicon, macOS 13 or newer | [0.3.19](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.3.19) | Dictate at the cursor or review text in the app. |
-| Windows x64 with WebView2 | [0.3.19](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.3.19) | Hold **F8** to dictate at the cursor or review text in the app. |
+| Apple silicon, macOS 13 or newer | [0.3.20](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.3.20) | Dictate at the cursor or review text in the app. |
+| Windows x64 with WebView2 | [0.3.20](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.3.20) | Hold **F8** to dictate at the cursor or review text in the app. |
 
 The Mac app is signed with Developer ID and notarized by Apple. The Windows build is unsigned. Live audio still needs testing on a Windows device. If device policy blocks installation, keep protections in place and contact the distributor.
 
@@ -51,9 +51,28 @@ Open **Settings** and choose a section on the left. In a small window, use the m
 - **Dictation** controls how you start speaking and where your words go. Hold the key while you talk or press it once to start and again to stop.
 - **Writing style** shows how cleanup and formatting change an example as you edit.
 - **Vocabulary** lets you correct names or phrases that Dictation gets wrong.
+- **Text shortcuts** saves messages you can insert by saying a short phrase.
 - **Voice commands** lets you say punctuation and line breaks.
 - **Setup** manages your connection. Select **Choose a microphone or run checks** to test your microphone, shortcut and permissions. Save or cancel edits before opening the checks. The microphone choice lasts until you quit.
 - **About & updates** has the update button, release notes, guide, privacy statement and terms of use.
+
+### Save a message and use it again
+
+In **Settings → Text shortcuts**, enter a name such as “my introduction” and the text to insert. Choose **Save settings**. Start dictating, say only “insert my introduction” and stop. This works without voice commands or AI cleanup. Dictation matches the whole recording and uses the text exactly as saved. Use **Copy text** if a field loses line breaks.
+
+Save up to 20 shortcuts. Use letters, numbers and spaces in names up to 48 characters. Each message can be up to 1,500 characters. The app keeps your shortcuts in plain text on this device. Leave out private details. To delete one, choose **Remove** and **Save settings**.
+
+### Correct yourself as you speak
+
+In **Settings → Writing style**, turn on **Use spoken corrections**. Say “Let’s meet Tuesday, actually Wednesday” or “Let’s meet Tuesday, I mean Wednesday” to get “Let’s meet Wednesday.” This works with matching weekdays, months, words like today and tomorrow, or parts of the day. It leaves names and amounts alone. Check **Original** before using a result.
+
+### Use campus names
+
+In **Settings → Vocabulary**, turn on **Use UC San Diego spellings** for names like TritonAI, TritonGPT, UCPath, Kuali and Geisel Library. Your own spelling wins for the same phrase. These edits happen on your device. Dictation does not send saved lists or messages to the Gateway. The words you say are still sent for transcription.
+
+### Dictate a longer message
+
+In **Settings → Dictation**, turn on **Record for up to 5 minutes**. Choose **Press to start and stop** if you prefer to let go of the key while talking. The default limit is one minute. If you reach either limit, open Dictation and choose **Send clip** or **Discard** within 60 seconds. If you stop early, the app sends the recording when you stop. Review long results for missed words. If a field cannot accept the full text, check it before using **Copy text**.
 
 ### AI cleanup and custom vocabulary
 
@@ -65,10 +84,10 @@ The list starts empty. Save up to 50 phrases on this device. Avoid sensitive ter
 
 ### Writing style
 
-Choose **Style** on the main screen or **Writing style** in **Settings**. Try a switch or select a format. Compare the example with the result below it. No microphone or internet connection is needed for this preview. It uses a built-in sentence and leaves out your personal vocabulary. **Automatic by app** shows an Outlook example. All three choices start off and work even when AI cleanup is off.
+Choose **Style** on the main screen or **Writing style** in **Settings**. Try a switch or select a format. Compare the example with the result below it. No microphone or internet connection is needed for this preview. It uses a built-in sentence and leaves out your personal vocabulary. **Automatic by app** shows an Outlook example. These choices start off and work even when AI cleanup is off.
 
 - **Remove filler words** skips standalone sounds such as “um,” “uh” and “erm.” It keeps words such as “like” and “you know.”
-- **Remove false starts** shortens repeated openings such as “we should, we should go” and interrupted words such as “doc- document.” It leaves corrections such as “Friday, actually Monday” for you to decide.
+- **Remove false starts** shortens repeated openings such as “we should, we should go” and interrupted words such as “doc- document.”
 - **Formatting** lets you select a style for all dictation, choose **Automatic by app** for the shortcut, or leave **No extra formatting** selected. With automatic formatting and cursor insertion on, Dictation checks the destination app locally when you start the shortcut. It uses the app identity without reading the document, window title or website address. The app list is built in. The detected app is never saved or sent to the Gateway.
 
 | Style | Examples of automatic destinations | What changes in simple sentences |
