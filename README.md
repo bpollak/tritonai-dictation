@@ -20,8 +20,8 @@ No manual ZIP download, GitHub login or administrator account is required. Harne
 
 | Platform | Current pilot | How it works |
 | --- | --- | --- |
-| Apple silicon, macOS 13 or newer | [0.3.16](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.3.16) | Dictate at the cursor or review text in the app. |
-| Windows x64 with WebView2 | [0.3.16](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.3.16) | Hold **F8** to dictate at the cursor or review text in the app. |
+| Apple silicon, macOS 13 or newer | [0.3.17](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.3.17) | Dictate at the cursor or review text in the app. |
+| Windows x64 with WebView2 | [0.3.17](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.3.17) | Hold **F8** to dictate at the cursor or review text in the app. |
 
 The Mac app is signed with Developer ID and notarized by Apple. The Windows build is unsigned. Live audio still needs testing on a Windows device. If device policy blocks installation, keep protections in place and contact the distributor.
 
@@ -51,6 +51,14 @@ Use **Start dictation** and **Stop** for in-app review. Audio is processed throu
 Choose **Vocabulary** on the main screen or in **Settings**. Under **When you see**, enter the phrase that Dictation gets wrong. Under **Write instead**, enter your preferred spelling. For example, change **triton ai** to **TritonAI**. Choose **Save vocabulary**. Edit or remove a row and save to change it.
 
 The list starts empty. Save up to 50 phrases on this device. Avoid sensitive terms. Dictation applies whole phrases locally, even with AI cleanup off. The list is never sent to the Gateway. Use **Original** to review the speech transcript before copying.
+
+### Voice commands
+
+Choose **Commands** on the main screen or in **Settings**, turn on **Use commands**, then choose **Save commands**. This setting starts off. Choose **Try sample** to see an example without recording. Use **Original** to compare the words with the formatted text.
+
+Say “dictation” before each command. For example, “Ready dictation question mark” becomes “Ready?” You can say **comma**, **period**, **question mark**, **exclamation point**, **colon**, **semicolon** or **dash** after “dictation”. Say **dictation new line** for one break, **dictation new paragraph** for a blank line or **dictation bullet** before each list item.
+
+Commands work on the transcript, even when AI cleanup is off. They run on this device before your vocabulary rules. They never press Enter or submit a message. In Windows and Mac web editors, cursor insertion can turn line breaks into spaces. Use **Copy text** to keep line breaks.
 
 ## Upgrading
 
