@@ -20,8 +20,8 @@ No manual ZIP download, GitHub login or administrator account is required. Harne
 
 | Platform | Current pilot | How it works |
 | --- | --- | --- |
-| Apple silicon, macOS 13 or newer | [0.3.15](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.3.15) | Dictate at the cursor or review text in the app. |
-| Windows x64 with WebView2 | [0.3.15](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.3.15) | Hold **F8** to dictate at the cursor or review text in the app. |
+| Apple silicon, macOS 13 or newer | [0.3.16](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.3.16) | Dictate at the cursor or review text in the app. |
+| Windows x64 with WebView2 | [0.3.16](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.3.16) | Hold **F8** to dictate at the cursor or review text in the app. |
 
 The Mac app is signed with Developer ID and notarized by Apple. The Windows build is unsigned. Live audio still needs testing on a Windows device. If device policy blocks installation, keep protections in place and contact the distributor.
 
@@ -43,6 +43,14 @@ Use an editable field with no text selected. If you change fields, move the curs
 When the window is open, Triton listens while you speak. The waves behind him follow the microphone level. He writes during transcription and asks for a decision when a clip needs review or a retry. Reduce Motion switches to still poses. The background shortcut keeps the main window hidden.
 
 Use **Start dictation** and **Stop** for in-app review. Audio is processed through the TritonAI Gateway using self-hosted models with cloud fallback disabled.
+
+### AI cleanup and custom vocabulary
+
+**Start dictation** checks plain, unpunctuated speech by default. Dictation skips the second model request for text that already has punctuation or contains numbers. For eligible text, the model can approve an initial capital and final period. The keyboard shortcut skips AI cleanup by default.
+
+Choose **Vocabulary** on the main screen or in **Settings**. Under **When you see**, enter the phrase that Dictation gets wrong. Under **Write instead**, enter your preferred spelling. For example, change **triton ai** to **TritonAI**. Choose **Save vocabulary**. Edit or remove a row and save to change it.
+
+The list starts empty. Save up to 50 phrases on this device. Avoid sensitive terms. Dictation applies whole phrases locally, even with AI cleanup off. The list is never sent to the Gateway. Use **Original** to review the speech transcript before copying.
 
 ## Upgrading
 
