@@ -1,6 +1,6 @@
 # TritonAI Dictation
 
-Dictate into the text field where you're working on Mac or Windows. The app runs independently after TritonAI Harness installs it. You can quit Harness and keep using Dictation.
+Click where you want to write, hold your dictation key and speak. When you release the key, your words appear at your cursor on Mac or Windows. The app runs independently after TritonAI Harness installs it. You can quit Harness and keep using Dictation.
 
 Open **Settings → About & updates** at any time, including before connecting, to read the [Privacy Statement](https://tritonai.ucsd.edu/developer-apis/dictation-privacy.html) and [Terms of Use](https://tritonai.ucsd.edu/developer-apis/dictation-terms.html) in your browser.
 
@@ -20,8 +20,8 @@ No manual ZIP download, GitHub login or administrator account is required. Harne
 
 | Platform | Current pilot | How it works |
 | --- | --- | --- |
-| Apple silicon, macOS 13 or newer | [0.3.25](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.3.25) | Dictate at the cursor or review text in the app. |
-| Windows x64 with WebView2 | [0.3.25](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.3.25) | Hold **F8** to dictate at the cursor or review text in the app. |
+| Apple silicon, macOS 13 or newer | [0.3.26](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.3.26) | Dictate at the cursor or review text in the app. |
+| Windows x64 with WebView2 | [0.3.26](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.3.26) | Hold **F8** to dictate at the cursor or review text in the app. |
 
 The Mac app is signed with Developer ID and notarized by Apple. The Windows build is unsigned. Live audio still needs testing on a Windows device. If device policy blocks installation, keep protections in place and contact the distributor.
 
@@ -34,9 +34,9 @@ The Mac app is signed with Developer ID and notarized by Apple. The Windows buil
 
 On Mac, click inside **Message** in Muse or **Ask anything** in Antigravity. Keep that chat in front until your draft appears. You decide when to send it.
 
-If Dictation says insertion is off or no safe field was available, choose **Copy text** and paste it yourself. If it couldn’t verify insertion, check the original field first to avoid a duplicate. To test an editor without recording, open **Settings → Setup & diagnostics** and select **Choose a microphone or run checks**, then **Test insertion**.
+To test an editor without recording, open **Settings → Setup & diagnostics** and select **Choose a microphone or run checks**, then **Test insertion**.
 
-Use an editable field with no text selected. If you change fields, move the cursor or use an unsupported editor, Dictation may keep the result for review. Check the field before choosing **Copy text**.
+Use an editable field with no text selected. If you change fields, move the cursor or use an unsupported editor, Dictation may keep the result for review.
 
 Open **Settings → Setup & diagnostics** and select **Choose a microphone or run checks**. This pauses shortcut dictation. Choose **Check connection** to verify your saved Gateway key or **Connect** to set one up. Use your saved shortcut in this window and look for **Detected**. To try insertion without recording, choose **Test insertion**, click a blank field in another app and use your shortcut within 30 seconds. Check the field for the sample sentence. Choose **Done** to return to dictation.
 
@@ -49,7 +49,7 @@ Use **Dictate here** and **Stop** for in-app review. Audio is processed through 
 Open **Settings** and choose a section on the left. In a small window, use the menu at the top. You can switch sections while you edit. Choose **Save settings** once to keep all your changes or **Cancel** to discard them.
 
 - **Dictation** controls how you start speaking and where your words go. Hold the key while you talk or press it once to start and again to stop.
-- **Speech & editing** lets you choose a spoken language and turn on the voice editing shortcut.
+- **Speech** lets you choose a spoken language.
 - **Writing style** shows how cleanup and formatting change an example as you edit.
 - **App formatting** lets you choose a different writing style for each supported app.
 - **Vocabulary** lets you correct names or phrases that Dictation gets wrong.
@@ -60,7 +60,7 @@ Open **Settings** and choose a section on the left. In a small window, use the m
 
 ### Save a message and use it again
 
-In **Settings → Text shortcuts**, enter a name such as “my introduction” and the text to insert. Choose **Save settings**. Start dictating, say only “insert my introduction” and stop. This works without voice commands or AI cleanup. Dictation matches the whole recording and uses the text exactly as saved. Use **Copy text** if a field loses line breaks.
+In **Settings → Text shortcuts**, enter a name such as “my introduction” and the text to insert. Choose **Save settings**. Start dictating, say only “insert my introduction” and stop. This works without voice commands or AI cleanup. Dictation matches the whole recording and uses the text exactly as saved.
 
 Save up to 20 shortcuts. Use letters, numbers and spaces in names up to 48 characters. Each message can be up to 1,500 characters. The app keeps your shortcuts in plain text on this device. Leave out private details. To delete one, choose **Remove** and **Save settings**.
 
@@ -74,7 +74,7 @@ In **Settings → Vocabulary**, turn on **Use UC San Diego spellings** for names
 
 ### Dictate a longer message
 
-In **Settings → Dictation**, turn on **Record for up to 5 minutes**. Choose **Press to start and stop** if you prefer to let go of the key while talking. The default limit is one minute. If you reach either limit, open Dictation and choose **Send clip** or **Discard** within 60 seconds. If you stop early, the app sends the recording when you stop. Review long results for missed words. If a field cannot accept the full text, check it before using **Copy text**.
+In **Settings → Dictation**, turn on **Record for up to 5 minutes**. Choose **Press to start and stop** if you prefer to let go of the key while talking. The default limit is one minute. If you reach either limit, open Dictation and choose **Send clip** or **Discard** within 60 seconds. If you stop early, the app sends the recording when you stop. Review long results for missed words.
 
 ### AI cleanup and custom vocabulary
 
@@ -84,20 +84,9 @@ Choose **Vocabulary** on the main screen or in **Settings**. Under **When you se
 
 The list starts empty. Save up to 50 phrases on this device. Avoid sensitive terms. Dictation applies whole phrases locally, even with AI cleanup off. The list is never sent to the Gateway. Use **Original** to review the speech transcript before copying.
 
-**Edit selected text by voice**
-
-1. In **Settings → Speech & editing**, turn on **Voice editing** and choose **Save settings**. Voice editing starts off. You can change the **Editing key** here. Choose a different key from the one you use for dictation. If you saved an editing key, Dictation keeps it. On a Mac, allow Accessibility access.
-2. Select text in any app that lets Dictation read and replace your selection. Tap your editing key once. The default is **Right Command** on Mac (the ⌘ key just to the right of the space bar) or **F9** on Windows. If you already use that key for dictation, check **Editing key** in Settings. Wait for the timer.
-3. Say “Make this shorter” or “Translate this into Spanish.” Tap the same key again to stop. The TritonAI Gateway receives your recording, selected text and spoken instruction even if AI cleanup is off. Use only text you are allowed to send.
-4. Keep the text selected and stay in that app. Dictation replaces just those words. Check the result before sending. To undo the edit, press **Command + Z** on Mac or **Ctrl + Z** on Windows in the same app. Undo depends on the editor.
-
-To see each change first, turn on **Review before replacing** in **Settings → Speech & editing**. Choose **Accept**, **Try again** or **Cancel**.
-
-If the field or selection changes, Dictation skips the replacement. Some editors cannot replace selected text. If you see **Check app**, check the original field before copying the edit from Dictation. The result clears after two minutes.
-
 **Choose the language you speak**
 
-In **Settings → Speech & editing**, choose English, Spanish or French and save. This sets the language of your speech, including editing instructions. English is the default. Spanish and French keep the original transcription unless you choose **AI prompt**. English cleanup, vocabulary and voice commands stay saved for when you switch back.
+In **Settings → Speech**, choose English, Spanish or French and save. This sets the language of your speech. English is the default. Spanish and French keep the original transcription unless you choose **AI prompt**. English cleanup, vocabulary and voice commands stay saved for when you switch back.
 
 **Organize an AI prompt**
 
@@ -127,7 +116,7 @@ Choose **Style** on the main screen or **Writing style** in **Settings**. Try a 
 | Chat | Teams, Slack, and on Mac, Messages, Muse and Antigravity | Removes a short message’s final period. Keeps questions and exclamations. |
 | Document | Word, Notepad, Pages, Notes and TextEdit | Capitalizes the opening word and adds a missing final period. |
 
-Without an exception, automatic mode leaves browser tabs, unknown apps, Antigravity IDE and recordings made in Dictation at their usual formatting. Choose a specific style manually for webmail or browser chat. Explicit voice commands take priority over style. Vocabulary applies last. Some editors receive line breaks as spaces during cursor insertion. Use **Copy text** to preserve the breaks.
+Without an exception, automatic mode leaves browser tabs, unknown apps, Antigravity IDE and recordings made in Dictation at their usual formatting. Choose a specific style manually for webmail or browser chat. Explicit voice commands take priority over style. Vocabulary applies last. Some editors receive line breaks as spaces during cursor insertion.
 
 ### Voice commands
 
@@ -135,7 +124,7 @@ Choose **Commands** on the main screen or **Voice commands** in **Settings**, tu
 
 Say “dictation” before each command. For example, “Ready dictation question mark” becomes “Ready?” You can say **comma**, **period**, **question mark**, **exclamation point**, **colon**, **semicolon** or **dash** after “dictation”. Say **dictation new line** for one break, **dictation new paragraph** for a blank line or **dictation bullet** before each list item.
 
-Commands work on the transcript, even when AI cleanup is off. They run on this device before your vocabulary rules. They never press Enter or submit a message. In Windows and Mac web editors, cursor insertion can turn line breaks into spaces. Use **Copy text** to keep line breaks.
+Commands work on the transcript, even when AI cleanup is off. They run on this device before your vocabulary rules. They never press Enter or submit a message. In Windows and Mac web editors, cursor insertion can turn line breaks into spaces.
 
 ## Upgrading
 

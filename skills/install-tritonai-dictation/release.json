@@ -1,9 +1,13 @@
 {
-  "version": "0.3.25",
+  "version": "0.3.26",
   "mac": {
-    "sha256": "a39c3786120a13a14dbffa11f27697e9ac4813b31a615d20e7d2c95c1592ca18",
-    "executableSha256": "2ff7d5a5fa5297ea0713b14d5bf263a14906efc1281b3bf1191869821aa2572d",
+    "sha256": "0acade41837e595dafa0f30a123df3a94823bac507eb11141ecd3d325b787c04",
+    "executableSha256": "fae14b67f40963a0ff62d8abc3489c735eb6b984393e4c2ee55b8c1fe6d429e5",
     "previous": [
+      {
+        "version": "0.3.25",
+        "executableSha256": "2ff7d5a5fa5297ea0713b14d5bf263a14906efc1281b3bf1191869821aa2572d"
+      },
       {
         "version": "0.3.24",
         "executableSha256": "149f4ff9319d7179510fbe996314c0a58373e4f24ee3652691bd987457780a1e"
@@ -103,16 +107,27 @@
     ]
   },
   "windows": {
-    "version": "0.3.25",
-    "sha256": "ef5f99b43aa567b11b1488d9077d69c169c94526383eb7d8ba52878927129cf5",
+    "version": "0.3.26",
+    "sha256": "719a7aea342f0969ccf5b509c3c11758e18e0c3a4a5840d123c1b53c25cd3cc4",
     "files": {
       "LLVM-LICENSE.txt": "8d85c1057d742e597985c7d4e6320b015a9139385cff4cbae06ffc0ebe89afee",
-      "THIRD-PARTY-NOTICES.txt": "6baf58f4d8cd962188f53696ef2903c1ecd2f66c9b3b08e24188cf14967f7f53",
-      "TritonAI Dictation.exe": "313bf495d7fb7dd86f376bf1de9847bcd82381b5b488ebacb20c890f39c1a972",
+      "THIRD-PARTY-NOTICES.txt": "fea8ae2249d460b91327de1d3653ce7354299bc7612c80bfa2be34b06d12534d",
+      "TritonAI Dictation.exe": "8e9b1efd7ddc943d4addd2ff44de099d18273cc1bb542ebeac0bac64d72b7af2",
       "WebView2Loader.dll": "86545b66cdb0603bc26b626fb9ad610cb6e71f28d468f5ea66df23b03dda96d5",
       "libunwind.dll": "4d4ea33fd984ac5fdaa98415bb72ef60cdb77a1a7ae974037e6b696a6c0d4836"
     },
     "previous": [
+      {
+        "version": "0.3.25",
+        "sha256": "ef5f99b43aa567b11b1488d9077d69c169c94526383eb7d8ba52878927129cf5",
+        "files": {
+          "LLVM-LICENSE.txt": "8d85c1057d742e597985c7d4e6320b015a9139385cff4cbae06ffc0ebe89afee",
+          "THIRD-PARTY-NOTICES.txt": "6baf58f4d8cd962188f53696ef2903c1ecd2f66c9b3b08e24188cf14967f7f53",
+          "TritonAI Dictation.exe": "313bf495d7fb7dd86f376bf1de9847bcd82381b5b488ebacb20c890f39c1a972",
+          "WebView2Loader.dll": "86545b66cdb0603bc26b626fb9ad610cb6e71f28d468f5ea66df23b03dda96d5",
+          "libunwind.dll": "4d4ea33fd984ac5fdaa98415bb72ef60cdb77a1a7ae974037e6b696a6c0d4836"
+        }
+      },
       {
         "version": "0.3.24",
         "sha256": "ec70a1317700c16d2a33f9ccc6fcfcefe03110dd0ea82ac95e33a767ec1015be",
@@ -335,5 +350,5 @@
       }
     ]
   },
-  "signature": "1cee91d8990d951cc15a01f938ae66a0e4184c717349019081c100b576cf449833b87f0f3f68f33b29bfe7ea922cc22aa637dde905a678f050cf17cd661bcb0b"
+  "signature": "36693a075e122001533e24e56304affc0f2714aae59260de40faecf4b8d300a7398e96025c5cfa0da0885baa133383afd9d53e8b31b51ad10ee14824b765b10a"
 }
