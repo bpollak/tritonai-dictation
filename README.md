@@ -20,29 +20,29 @@ No manual ZIP download, GitHub login or administrator account is required. Harne
 
 | Platform | Current pilot | How it works |
 | --- | --- | --- |
-| Apple silicon, macOS 13 or newer | [0.3.24](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.3.24) | Dictate at the cursor or review text in the app. |
-| Windows x64 with WebView2 | [0.3.24](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.3.24) | Hold **F8** to dictate at the cursor or review text in the app. |
+| Apple silicon, macOS 13 or newer | [0.3.25](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.3.25) | Dictate at the cursor or review text in the app. |
+| Windows x64 with WebView2 | [0.3.25](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.3.25) | Hold **F8** to dictate at the cursor or review text in the app. |
 
 The Mac app is signed with Developer ID and notarized by Apple. The Windows build is unsigned. Live audio still needs testing on a Windows device. If device policy blocks installation, keep protections in place and contact the distributor.
 
 ## First use
 
 1. When the app says **Connected**, the saved connection is ready. If it says **Setup needed**, choose **Connect** and use an existing campus connection or enter your own [TritonAI Gateway key](https://tritonai.ucsd.edu/developer-apis/start.html) in Dictation. Keep credentials out of chat. The installer includes no key.
-2. Open **Setup & diagnostics**. Use the system default or choose a microphone until you quit. Choose **Check mic** for a local level check. If prompted, allow access and try again.
+2. Open **Settings → Setup & diagnostics** and select **Choose a microphone or run checks**. Use the system default or choose a microphone until you quit. Choose **Check mic** for a local level check. If prompted, allow access and try again.
 3. Enable **Insert at the cursor in other apps** in Settings. On Mac, allow TritonAI Dictation in **Privacy & Security → Accessibility**, then choose **Hide to menu bar**. On Windows, choose **Hide to system tray**.
 4. Click a text field, hold the shortcut shown in Dictation (Right Option on Mac or F8 on Windows by default), speak, then release. Keep the cursor in place until the text appears. If the bubble says **Review**, check the field first, then reopen Dictation from the menu bar or tray within two minutes. Dictation never submits the field.
 
 On Mac, click inside **Message** in Muse or **Ask anything** in Antigravity. Keep that chat in front until your draft appears. You decide when to send it.
 
-If Dictation says insertion is off or no safe field was available, choose **Copy text** and paste it yourself. If it couldn’t verify insertion, check the original field first to avoid a duplicate. To test an editor without recording, open **Setup & diagnostics** and choose **Test insertion**.
+If Dictation says insertion is off or no safe field was available, choose **Copy text** and paste it yourself. If it couldn’t verify insertion, check the original field first to avoid a duplicate. To test an editor without recording, open **Settings → Setup & diagnostics** and select **Choose a microphone or run checks**, then **Test insertion**.
 
 Use an editable field with no text selected. If you change fields, move the cursor or use an unsupported editor, Dictation may keep the result for review. Check the field before choosing **Copy text**.
 
-**Setup & diagnostics** (shown as **Setup** in small windows) pauses live shortcut dictation. Choose **Check connection** to verify your saved Gateway key or **Connect** to set one up. Use your saved shortcut in this window and look for **Detected**. To try insertion without recording, choose **Test insertion**, click a blank field in another app and use your shortcut within 30 seconds. Check the field for the sample sentence. Choose **Done** to return to dictation.
+Open **Settings → Setup & diagnostics** and select **Choose a microphone or run checks**. This pauses shortcut dictation. Choose **Check connection** to verify your saved Gateway key or **Connect** to set one up. Use your saved shortcut in this window and look for **Detected**. To try insertion without recording, choose **Test insertion**, click a blank field in another app and use your shortcut within 30 seconds. Check the field for the sample sentence. Choose **Done** to return to dictation.
 
 When the window is open, Triton listens while you speak. The waves behind him follow the microphone level. He writes during transcription and asks for a decision when a clip needs review or a retry. Reduce Motion switches to still poses. The background shortcut keeps the main window hidden.
 
-Use **Start dictation** and **Stop** for in-app review. Audio is processed through the TritonAI Gateway using self-hosted models with cloud fallback disabled.
+Use **Dictate here** and **Stop** for in-app review. Audio is processed through the TritonAI Gateway using self-hosted models with cloud fallback disabled.
 
 ### Find a setting
 
@@ -55,7 +55,7 @@ Open **Settings** and choose a section on the left. In a small window, use the m
 - **Vocabulary** lets you correct names or phrases that Dictation gets wrong.
 - **Text shortcuts** saves messages you can insert by saying a short phrase.
 - **Voice commands** lets you say punctuation and line breaks.
-- **Setup** manages your connection. Select **Choose a microphone or run checks** to test your microphone, shortcut and permissions. Save or cancel edits before opening the checks. The microphone choice lasts until you quit.
+- **Setup & diagnostics** manages your connection. Select **Choose a microphone or run checks** to test your microphone, shortcut and permissions. Save or cancel edits before opening the checks. The microphone choice lasts until you quit.
 - **About & updates** has the update button, release notes, guide, privacy statement and terms of use.
 
 ### Save a message and use it again
@@ -78,7 +78,7 @@ In **Settings → Dictation**, turn on **Record for up to 5 minutes**. Choose **
 
 ### AI cleanup and custom vocabulary
 
-**Start dictation** checks plain, unpunctuated speech by default. Dictation skips the second model request for text that already has punctuation or contains numbers. For eligible text, the model can approve an initial capital and final period. The keyboard shortcut skips AI cleanup by default.
+**Dictate here** checks plain, unpunctuated speech by default. Dictation skips the second model request for text that already has punctuation or contains numbers. For eligible text, the model can approve an initial capital and final period. The keyboard shortcut skips AI cleanup by default.
 
 Choose **Vocabulary** on the main screen or in **Settings**. Under **When you see**, enter the phrase that Dictation gets wrong. Under **Write instead**, enter your preferred spelling. For example, change **triton ai** to **TritonAI**. Choose **Save settings**. Edit or remove a row and save to change it.
 
@@ -89,9 +89,11 @@ The list starts empty. Save up to 50 phrases on this device. Avoid sensitive ter
 1. In **Settings → Speech & editing**, turn on **Voice editing** and choose **Save settings**. Voice editing starts off. You can change the **Editing key** here. Choose a different key from the one you use for dictation. If you saved an editing key, Dictation keeps it. On a Mac, allow Accessibility access.
 2. Select text in any app that lets Dictation read and replace your selection. Tap your editing key once. The default is **Right Command** on Mac (the ⌘ key just to the right of the space bar) or **F9** on Windows. If you already use that key for dictation, check **Editing key** in Settings. Wait for the timer.
 3. Say “Make this shorter” or “Translate this into Spanish.” Tap the same key again to stop. The TritonAI Gateway receives your recording, selected text and spoken instruction even if AI cleanup is off. Use only text you are allowed to send.
-4. Compare the suggestion with the original. Check names, numbers and meaning. Choose **Accept** to replace the selection, **Try again** to record a new request for the same passage or **Cancel** to discard the edit.
+4. Keep the text selected and stay in that app. Dictation replaces just those words. Check the result before sending. To undo the edit, press **Command + Z** on Mac or **Ctrl + Z** on Windows in the same app. Undo depends on the editor.
 
-Some editors cannot share or replace a selection. If Dictation cannot confirm a replacement, check the original field before using **Copy text**. The review clears after two minutes.
+To see each change first, turn on **Review before replacing** in **Settings → Speech & editing**. Choose **Accept**, **Try again** or **Cancel**.
+
+If the field or selection changes, Dictation skips the replacement. Some editors cannot replace selected text. If you see **Check app**, check the original field before copying the edit from Dictation. The result clears after two minutes.
 
 **Choose the language you speak**
 
@@ -103,7 +105,7 @@ Choose **AI prompt** under **Writing style** or for one app under **App formatti
 
 **Start Dictation when you sign in**
 
-Open **Settings → Setup**, turn on **Launch at login** and choose **Save settings**. The next time you sign in, look for Dictation in the Mac menu bar or Windows system tray. It checks for updates and checks your saved connection if you have one. It leaves the microphone off. Turn the switch off and save again to stop automatic startup.
+Open **Settings → Setup & diagnostics**, turn on **Launch at login** and choose **Save settings**. The next time you sign in, look for Dictation in the Mac menu bar or Windows system tray. It checks for updates and checks your saved connection if you have one. It leaves the microphone off. Turn the switch off and save again to stop automatic startup.
 
 **Choose a format for one app**
 
