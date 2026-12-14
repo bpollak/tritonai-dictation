@@ -20,8 +20,8 @@ No manual ZIP download, GitHub login or administrator account is required. Harne
 
 | Platform | Current pilot | How it works |
 | --- | --- | --- |
-| Apple silicon, macOS 13 or newer | [0.3.26](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.3.26) | Dictate at the cursor or review text in the app. |
-| Windows x64 with WebView2 | [0.3.26](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.3.26) | Hold **F8** to dictate at the cursor or review text in the app. |
+| Apple silicon, macOS 13 or newer | [0.3.27](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.3.27) | Dictate at the cursor or review text in the app. |
+| Windows x64 with WebView2 | [0.3.27](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.3.27) | Hold **F8** to dictate at the cursor or review text in the app. |
 
 The Mac app is signed with Developer ID and notarized by Apple. The Windows build is unsigned. Live audio still needs testing on a Windows device. If device policy blocks installation, keep protections in place and contact the distributor.
 
