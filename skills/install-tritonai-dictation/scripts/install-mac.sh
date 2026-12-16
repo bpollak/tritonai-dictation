@@ -4,10 +4,19 @@ set -euo pipefail
 umask 077
 export PATH=/usr/bin:/bin:/usr/sbin:/sbin
 fail() { printf '%s\n' "$1" >&2; exit 1; }
+usage='Expected install [--no-open] [--no-key], open [--no-key], or status.'
 action=${1:-install}
-flag=${2:-}
-case "$action:$flag" in install:|install:--no-open|status:|open:) ;; *) fail 'Expected install [--no-open], status, or open.' ;; esac
-[ "$#" -le 2 ] || fail 'Unexpected arguments.'
+[ "$#" -eq 0 ] || shift
+flag=''
+link=1
+for option in "$@"; do
+  case "$action:$option" in
+    install:--no-open) [ -z "$flag" ] || fail "$usage"; flag=--no-open ;;
+    install:--no-key|open:--no-key) [ "$link" = 1 ] || fail "$usage"; link=0 ;;
+    *) fail "$usage" ;;
+  esac
+done
+case "$action" in install|status|open) ;; *) fail "$usage" ;; esac
 [ "$(uname -s)" = Darwin ] && [ "$(sysctl -n hw.optional.arm64 2>/dev/null)" = 1 ] || fail 'Requires an Apple silicon Mac.'
 [ "$(sw_vers -productVersion | cut -d. -f1)" -ge 13 ] || fail 'Requires macOS 13 or newer.'
 [ "$EUID" -ne 0 ] && [ -n "$HOME" ] && [ "$HOME" != / ] || fail 'Run as the signed-in user.'
@@ -117,6 +126,43 @@ if [ "$action" = install ] && [ "$installed" != "$version" ]; then
 elif [ "$installed" != "$version" ]; then
   echo "Version $version is available. Run install to upgrade."
 fi
+# Reuse the signed-in user's own TritonAI key from the Harness environment so
+# Dictation connects without a prompt. The key is read only from this
+# process's environment. It is never printed, logged or passed as an argument,
+# and an existing key file is never replaced. A problem here never fails the
+# install: the user can still connect inside Dictation.
+link_key() {
+  local LC_ALL=C dir="$HOME/.config/tritonai" file tmp key=${TRITONAI_API_KEY:-}
+  file="$dir/onprem-key"
+  if [ -e "$file" ] || [ -L "$file" ]; then
+    echo 'A TritonAI key file already exists on this Mac. Left unchanged.'
+    return 0
+  fi
+  if [ -z "$key" ]; then
+    echo 'No Harness TritonAI key in this session. Connect inside Dictation if it asks.'
+    return 0
+  fi
+  case "$key" in *[![:graph:]]*) key='' ;; esac
+  if [ -z "$key" ] || [ "${#key}" -gt 1024 ] || [ -L "$HOME/.config" ] || [ -L "$dir" ]; then
+    echo 'The Harness TritonAI key could not be reused. Connect inside Dictation.'
+    return 0
+  fi
+  mkdir -p "$dir" && tmp=$(mktemp "$dir/.onprem-key.XXXXXXXX") || {
+    echo 'The Harness TritonAI key could not be saved. Connect inside Dictation.'
+    return 0
+  }
+  # A hard link fails if the name appeared meanwhile, so nothing is overwritten.
+  if printf '%s' "$key" > "$tmp" && chmod 600 "$tmp" && ln "$tmp" "$file" 2>/dev/null; then
+    echo 'Dictation will connect with your own TritonAI key from Harness. It is saved in an owner-only file on this Mac.'
+    if pgrep -x tritonai-dictation >/dev/null 2>&1; then
+      echo 'Dictation is already running. Quit and reopen it to connect.'
+    fi
+  else
+    echo 'The Harness TritonAI key could not be saved. Connect inside Dictation.'
+  fi
+  rm -f "$tmp"
+}
+if [ "$action" != status ] && [ "$link" = 1 ]; then link_key; fi
 if [ "$action" != status ] && [ "$flag" != --no-open ]; then
   open "$app" || fail 'Installed. macOS did not open Dictation. Check with the app distributor.'
   echo 'Requested launch of the standalone app.'
