@@ -132,7 +132,8 @@ fi
 # and an existing key file is never replaced. A problem here never fails the
 # install: the user can still connect inside Dictation.
 link_key() {
-  local LC_ALL=C dir="$HOME/.config/tritonai" file tmp key=${TRITONAI_API_KEY:-}
+  # Harness sessions name the user's key TRITONAI_API_KEY or TRITONAI_ONPREM_API_KEY.
+  local LC_ALL=C dir="$HOME/.config/tritonai" file tmp key=${TRITONAI_API_KEY:-${TRITONAI_ONPREM_API_KEY:-}}
   file="$dir/onprem-key"
   if [ -e "$file" ] || [ -L "$file" ]; then
     echo 'A TritonAI key file already exists on this Mac. Left unchanged.'
