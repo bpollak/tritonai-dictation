@@ -2,6 +2,8 @@
 
 Click where you want to write, hold your dictation key and speak. When you release the key, your words appear at your cursor on Mac or Windows. The app runs independently after TritonAI Harness installs it. You can quit Harness and keep using Dictation.
 
+Open **Settings** with the button in the upper right corner. On Mac, choose **TritonAI Dictation → Settings…** or press **Command and comma** while Dictation is active. When the window is hidden, click the Dictation icon in the menu bar and choose **Settings…**.
+
 Open **Settings → About & updates** at any time, including before connecting, to read the [Privacy Statement](https://tritonai.ucsd.edu/dictation/privacy.html) and [Terms of Use](https://tritonai.ucsd.edu/dictation/terms.html) in your browser.
 
 ## Install or update with TritonAI Harness
@@ -20,8 +22,8 @@ No manual ZIP download, GitHub login or administrator account is required. Harne
 
 | Platform | Current pilot | How it works |
 | --- | --- | --- |
-| Apple silicon, macOS 13 or newer | [0.3.35](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.3.35) | Dictate at the cursor or review text in the app. |
-| Windows x64 with WebView2 | [0.3.35](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.3.35) | Hold **F8** to dictate at the cursor or review text in the app. |
+| Apple silicon, macOS 13 or newer | [0.3.36](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.3.36) | Dictate at the cursor or review text in the app. |
+| Windows x64 with WebView2 | [0.3.36](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.3.36) | Hold **F8** to dictate at the cursor or review text in the app. |
 
 The Mac app is signed with Developer ID and notarized by Apple. The Windows build is unsigned. Live audio still needs testing on a Windows device. If device policy blocks installation, keep protections in place and contact the distributor.
 
