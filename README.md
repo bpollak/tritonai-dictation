@@ -22,17 +22,19 @@ No manual ZIP download, GitHub login or administrator account is required. Harne
 
 | Platform | Current pilot | How it works |
 | --- | --- | --- |
-| Apple silicon, macOS 13 or newer | [0.3.36](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.3.36) | Dictate at the cursor or review text in the app. |
-| Windows x64 with WebView2 | [0.3.36](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.3.36) | Hold **F8** to dictate at the cursor or review text in the app. |
+| Apple silicon, macOS 13 or newer | [0.3.37](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.3.37) | Dictate at the cursor or review text in the app. |
+| Windows x64 with WebView2 | [0.3.37](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.3.37) | Hold **F8** to dictate at the cursor or review text in the app. |
 
 The Mac app is signed with Developer ID and notarized by Apple. The Windows build is unsigned. Live audio still needs testing on a Windows device. If device policy blocks installation, keep protections in place and contact the distributor.
 
 ## First use
 
-1. When the app says **Connected**, the saved connection is ready. When Harness installs or updates Dictation, the installer connects it with your own Harness TritonAI key. On a Mac the key is saved in an owner-only file. On Windows it is saved in Windows Credential Manager. Ask Harness to install without the key if you prefer to enter one yourself. If the app says **Setup needed**, choose **Connect** and use an existing campus connection or enter your own [TritonAI Gateway key](https://tritonai.ucsd.edu/developer-apis/start.html) in Dictation. Keep credentials out of chat. The installer includes no key.
+1. Wait for **Connected** before using the shortcut. If you see **Use campus key** on Mac, choose it to reconnect. If you see **Connect**, choose it and use your [TritonAI Gateway key](https://tritonai.ucsd.edu/developer-apis/start.html) in Dictation. Keep keys out of chat.
 2. Open **Settings → Setup & diagnostics** and select **Choose a microphone or run checks**. Use the system default or choose a microphone to use across restarts. Choose **Check mic** for a local level check. If prompted, allow access and try again.
 3. Enable **Insert at the cursor in other apps** in Settings. On a Mac, if you see **Type in other apps**, choose **Open Accessibility**. In **System Settings → Privacy & Security → Accessibility**, turn on **TritonAI Dictation** and return to the app. Try the sample sentence below, then close Setup and choose **Hide to menu bar**. On Windows, choose **Hide to system tray**.
 4. Click a text field, hold the shortcut shown in Dictation (Right Option on Mac or F8 on Windows by default). Start speaking when the timer appears, then release the key when you finish. Keep the cursor in place until the text appears. If the bubble says **Review**, check the field first, then reopen Dictation from the menu bar or tray within two minutes. Dictation never submits the field.
+
+If a check fails, open **Support report** in the same window. Review it before choosing **Copy report**. That puts the report on your clipboard. You decide whether to share it. It leaves out your key, audio, transcript and microphone name. Never send a key to support.
 
 On Mac, click inside **Message** in Muse or **Ask anything** in Antigravity. Keep that chat in front until your draft appears. You decide when to send it.
 
@@ -41,6 +43,10 @@ To test an editor without recording, open **Settings → Setup & diagnostics** a
 Use an editable field with no text selected. If you change fields, move the cursor or use an unsupported editor, Dictation may keep the result for review.
 
 Open **Settings → Setup & diagnostics** and select **Choose a microphone or run checks**. This pauses shortcut dictation. Choose **Check connection** to verify your saved Gateway key or **Connect** to set one up. Use your saved shortcut in this window and look for **Detected**. To try insertion without recording, choose **Test insertion**, click a blank field in another app and use your shortcut within 30 seconds. On a Mac, try a blank TextEdit document. If you see the sentence about a revised agenda, return to Dictation and choose **I see the text**. If the document stays blank, check Accessibility and try again. On Windows, check for the sample sentence and choose **Done**.
+
+Harness can set up your own key when it installs or updates Dictation. On a Mac it uses an owner-only file. On Windows it uses Windows Credential Manager. Ask Harness to install without the key if you prefer to enter one yourself. The installer includes no key.
+
+**Preview text** shows a written example immediately without recording you.
 
 When the window is open, Triton listens while you speak. The waves behind him follow the microphone level. He writes during transcription and asks for a decision when a clip needs review or a retry. Reduce Motion switches to still poses. The background shortcut keeps the main window hidden.
 
@@ -132,7 +138,7 @@ Without an exception, automatic mode leaves browser tabs, unknown apps, Antigrav
 
 ### Voice commands
 
-Choose **Commands** on the main screen or **Voice commands** in **Settings**, turn on **Use commands**, then choose **Save settings**. This setting starts off. Choose **Try sample** to see an example without recording. Use **Original** to compare the words with the formatted text.
+Choose **Commands** on the main screen or **Voice commands** in **Settings**, turn on **Use commands**, then choose **Save settings**. This setting starts off. Choose **Preview text** to see an example without recording. Use **Original** to compare the words with the formatted text.
 
 Say “dictation” before each command. For example, “Ready dictation question mark” becomes “Ready?” You can say **comma**, **period**, **question mark**, **exclamation point**, **colon**, **semicolon** or **dash** after “dictation”. Say **dictation new line** for one break, **dictation new paragraph** for a blank line or **dictation bullet** before each list item.
 
