@@ -2,7 +2,7 @@
 
 Click where you want to write, hold your dictation key and speak. When you release the key, your words appear at your cursor on Mac or Windows. The app runs independently after TritonAI Harness installs it. You can quit Harness and keep using Dictation.
 
-Open **Settings → About & updates** at any time, including before connecting, to read the [Privacy Statement](https://tritonai.ucsd.edu/developer-apis/dictation-privacy.html) and [Terms of Use](https://tritonai.ucsd.edu/developer-apis/dictation-terms.html) in your browser.
+Open **Settings → About & updates** at any time, including before connecting, to read the [Privacy Statement](https://tritonai.ucsd.edu/dictation/privacy.html) and [Terms of Use](https://tritonai.ucsd.edu/dictation/terms.html) in your browser.
 
 ## Install or update with TritonAI Harness
 
@@ -20,8 +20,8 @@ No manual ZIP download, GitHub login or administrator account is required. Harne
 
 | Platform | Current pilot | How it works |
 | --- | --- | --- |
-| Apple silicon, macOS 13 or newer | [0.3.34](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.3.34) | Dictate at the cursor or review text in the app. |
-| Windows x64 with WebView2 | [0.3.34](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.3.34) | Hold **F8** to dictate at the cursor or review text in the app. |
+| Apple silicon, macOS 13 or newer | [0.3.35](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.3.35) | Dictate at the cursor or review text in the app. |
+| Windows x64 with WebView2 | [0.3.35](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.3.35) | Hold **F8** to dictate at the cursor or review text in the app. |
 
 The Mac app is signed with Developer ID and notarized by Apple. The Windows build is unsigned. Live audio still needs testing on a Windows device. If device policy blocks installation, keep protections in place and contact the distributor.
 
@@ -29,7 +29,7 @@ The Mac app is signed with Developer ID and notarized by Apple. The Windows buil
 
 1. When the app says **Connected**, the saved connection is ready. When Harness installs or updates Dictation, the installer connects it with your own Harness TritonAI key. On a Mac the key is saved in an owner-only file. On Windows it is saved in Windows Credential Manager. Ask Harness to install without the key if you prefer to enter one yourself. If the app says **Setup needed**, choose **Connect** and use an existing campus connection or enter your own [TritonAI Gateway key](https://tritonai.ucsd.edu/developer-apis/start.html) in Dictation. Keep credentials out of chat. The installer includes no key.
 2. Open **Settings → Setup & diagnostics** and select **Choose a microphone or run checks**. Use the system default or choose a microphone to use across restarts. Choose **Check mic** for a local level check. If prompted, allow access and try again.
-3. Enable **Insert at the cursor in other apps** in Settings. On Mac, allow TritonAI Dictation in **Privacy & Security → Accessibility**, then choose **Hide to menu bar**. On Windows, choose **Hide to system tray**.
+3. Enable **Insert at the cursor in other apps** in Settings. On a Mac, if you see **Type in other apps**, choose **Open Accessibility**. In **System Settings → Privacy & Security → Accessibility**, turn on **TritonAI Dictation** and return to the app. Try the sample sentence below, then close Setup and choose **Hide to menu bar**. On Windows, choose **Hide to system tray**.
 4. Click a text field, hold the shortcut shown in Dictation (Right Option on Mac or F8 on Windows by default). Start speaking when the timer appears, then release the key when you finish. Keep the cursor in place until the text appears. If the bubble says **Review**, check the field first, then reopen Dictation from the menu bar or tray within two minutes. Dictation never submits the field.
 
 On Mac, click inside **Message** in Muse or **Ask anything** in Antigravity. Keep that chat in front until your draft appears. You decide when to send it.
@@ -38,7 +38,7 @@ To test an editor without recording, open **Settings → Setup & diagnostics** a
 
 Use an editable field with no text selected. If you change fields, move the cursor or use an unsupported editor, Dictation may keep the result for review.
 
-Open **Settings → Setup & diagnostics** and select **Choose a microphone or run checks**. This pauses shortcut dictation. Choose **Check connection** to verify your saved Gateway key or **Connect** to set one up. Use your saved shortcut in this window and look for **Detected**. To try insertion without recording, choose **Test insertion**, click a blank field in another app and use your shortcut within 30 seconds. Check the field for the sample sentence. Choose **Done** to return to dictation.
+Open **Settings → Setup & diagnostics** and select **Choose a microphone or run checks**. This pauses shortcut dictation. Choose **Check connection** to verify your saved Gateway key or **Connect** to set one up. Use your saved shortcut in this window and look for **Detected**. To try insertion without recording, choose **Test insertion**, click a blank field in another app and use your shortcut within 30 seconds. On a Mac, try a blank TextEdit document. If you see the sentence about a revised agenda, return to Dictation and choose **I see the text**. If the document stays blank, check Accessibility and try again. On Windows, check for the sample sentence and choose **Done**.
 
 When the window is open, Triton listens while you speak. The waves behind him follow the microphone level. He writes during transcription and asks for a decision when a clip needs review or a retry. Reduce Motion switches to still poses. The background shortcut keeps the main window hidden.
 
@@ -138,7 +138,7 @@ Commands work on the transcript, even when AI cleanup is off. They run on this d
 
 ## Upgrading
 
-Read the [Dictation release notes](https://tritonai.ucsd.edu/developer-apis/dictation-release-notes.html) in **Settings → About & updates** or from the update prompt before installing. Dictation checks for updates at launch and daily while running. Choose **Update available → Download and Install** or check manually in **Settings → About & updates**. Save any text and settings first. Dictation verifies the signed release information and download, backs up the previous app and reopens. You can choose **Later** to keep working. If you have version 0.3.7 or earlier, ask Harness to “Update TritonAI Dictation” once to get the button.
+Read the [Dictation release notes](https://tritonai.ucsd.edu/dictation/release-notes.html) in **Settings → About & updates** or from the update prompt before installing. Dictation checks for updates at launch and daily while running. Choose **Update available → Download and Install** or check manually in **Settings → About & updates**. Save any text and settings first. Dictation verifies the signed release information and download, backs up the previous app and reopens. You can choose **Later** to keep working. If you have version 0.3.7 or earlier, ask Harness to “Update TritonAI Dictation” once to get the button.
 
 For a Harness upgrade, finish recording, then quit Dictation from the Mac menu bar or Windows system tray before updating. The installer verifies recognized earlier builds and keeps a rollback copy. Settings remain in place.
 
