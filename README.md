@@ -22,8 +22,8 @@ No manual ZIP download, GitHub login or administrator account is required. Harne
 
 | Platform | Current pilot | How it works |
 | --- | --- | --- |
-| Apple silicon, macOS 13 or newer | [0.3.38](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.3.38) | Dictate at the cursor or review text in the app. |
-| Windows x64 with WebView2 | [0.3.38](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.3.38) | Hold **F8** to dictate at the cursor or review text in the app. |
+| Apple silicon, macOS 13 or newer | [0.3.39](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.3.39) | Dictate at the cursor or review text in the app. |
+| Windows x64 with WebView2 | [0.3.39](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.3.39) | Hold **F8** to dictate at the cursor or review text in the app. |
 
 The Mac app is signed with Developer ID and notarized by Apple. The Windows build is unsigned. Live audio still needs testing on a Windows device. If device policy blocks installation, keep protections in place and contact the distributor.
 
@@ -34,7 +34,7 @@ The Mac app is signed with Developer ID and notarized by Apple. The Windows buil
 3. Enable **Insert at the cursor in other apps** in Settings. On a Mac, if you see **Type in other apps**, choose **Open Accessibility**. In **System Settings → Privacy & Security → Accessibility**, turn on **TritonAI Dictation** and return to the app. Try the sample sentence below, then close Setup and choose **Hide to menu bar**. On Windows, choose **Hide to system tray**.
 4. Click a text field, hold the shortcut shown in Dictation (Right Option on Mac or F8 on Windows by default). Start speaking when the timer appears, then release the key when you finish. Keep the cursor in place until the text appears. If the bubble says **Review**, check the field first, then reopen Dictation from the menu bar or tray within two minutes. Dictation never submits the field.
 
-If a check fails, open **Support report** in the same window. Review it before choosing **Copy report**. That puts the report on your clipboard. You decide whether to share it. It leaves out your key, audio, transcript and microphone name. Never send a key to support.
+If a check fails, open **Support report** in the same window. You can check microphone startup, transcription and insertion times for your last completed dictation. Review it before choosing **Copy report**. That puts the report on your clipboard. You decide whether to share it. It leaves out your key, audio, transcript and microphone name. Never send a key to support.
 
 On Mac, click inside **Message** in Muse or **Ask anything** in Antigravity. Keep that chat in front until your draft appears. You decide when to send it.
 
@@ -90,9 +90,13 @@ In **Settings → Writing style**, turn on **Use spoken corrections**. Say “Le
 
 In **Settings → Vocabulary**, turn on **Use UC San Diego spellings** for names like TritonAI, TritonGPT, UCPath, Kuali and Geisel Library. Your own spelling wins for the same phrase. These edits happen on your device. Dictation does not send saved lists or messages to the Gateway. The words you say are still sent for transcription.
 
+### Recover text
+
+Check the original field first. **Copy last dictation** in the Mac menu bar or Windows system tray puts the current result on your clipboard. It is available for up to two minutes, until you clear it, close the window or start a new recording.
+
 ### Dictate a longer message
 
-In **Settings → Dictation**, turn on **Record for up to 5 minutes**. Choose **Press to start and stop** if you prefer to let go of the key while talking. The default limit is one minute. If you reach either limit, open Dictation and choose **Send clip** or **Discard** within 60 seconds. If you stop early, the app sends the recording when you stop. Review long results for missed words.
+In **Settings → Dictation**, **Record for up to 5 minutes** is on by default. Choose **Press to start and stop** if you prefer to let go of the key while talking. Turn off the five-minute setting for a one-minute limit. If you reach either limit, open Dictation and choose **Send clip** or **Discard** within 60 seconds. If you stop early, the app sends the recording when you stop. Dictation splits long recordings into sections. If a section returns no usable text, the app stops before inserting a partial result. Choose **Retry once** within 60 seconds when offered. Dictation keeps completed sections in memory and resumes at the interrupted section. Review long results for missed words.
 
 ### AI cleanup and custom vocabulary
 
