@@ -22,8 +22,8 @@ No manual ZIP download, GitHub login or administrator account is required. Harne
 
 | Platform | Current pilot | How it works |
 | --- | --- | --- |
-| Apple silicon, macOS 13 or newer | [0.3.39](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.3.39) | Dictate at the cursor or review text in the app. |
-| Windows x64 with WebView2 | [0.3.39](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.3.39) | Hold **F8** to dictate at the cursor or review text in the app. |
+| Apple silicon, macOS 13 or newer | [0.3.40](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.3.40) | Dictate at the cursor or review text in the app. |
+| Windows x64 with WebView2 | [0.3.40](https://github.com/bpollak/tritonai-dictation/releases/tag/v0.3.40) | Hold **F8** to dictate at the cursor or review text in the app. |
 
 The Mac app is signed with Developer ID and notarized by Apple. The Windows build is unsigned. Live audio still needs testing on a Windows device. If device policy blocks installation, keep protections in place and contact the distributor.
 
@@ -100,7 +100,7 @@ In **Settings → Dictation**, **Record for up to 5 minutes** is on by default. 
 
 ### AI cleanup and custom vocabulary
 
-**Dictate here** checks plain, unpunctuated speech by default. Dictation skips the second model request for text that already has punctuation or contains numbers. For eligible text, the model can approve an initial capital and final period. The keyboard shortcut skips AI cleanup by default.
+**Dictate here** checks plain, unpunctuated speech by default. Dictation skips the second model request for text that already has punctuation or contains numbers. Cohere Transcribe handles speech. For eligible English text, UC-hosted DeepSeek 4.1 Flash can approve an initial capital and final period. If cleanup is unavailable, Dictation keeps the transcription. The keyboard shortcut skips AI cleanup by default.
 
 Choose **Vocabulary** on the main screen or in **Settings**. Under **When you see**, enter the phrase that Dictation gets wrong. Under **Write instead**, enter your preferred spelling. For example, change **triton ai** to **TritonAI**. Choose **Save settings**. Edit or remove a row and save to change it.
 
